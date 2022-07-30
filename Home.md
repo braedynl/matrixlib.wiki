@@ -1,4 +1,4 @@
-# SeqTools
+# MatrixLib
 
 Basic matrix implementations and utilities for Python.
 
