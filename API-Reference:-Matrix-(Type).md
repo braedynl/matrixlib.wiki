@@ -2,7 +2,7 @@ A sequence type for manipulating arbitrary data types in both one and two dimens
 
 The `Matrix` type implements the built-in `collections.abc.Sequence` interface. Unlike NumPy arrays, `Matrix` instances are *mutable*, and will perform certain operations in place - most will additionally return `self`, allowing for methods to be chained.
 
-If you haven't already, reading through [the guide](https://github.com/braedynl/matrixlib/wiki/1.-Guide:-Introduction) is recommended, as this class does not implement a two-dimensional interface - something that may be odd at first exposure.
+If you haven't already, reading through the guides (linked along the right-side bar) is recommended, as this class does not implement a two-dimensional interface - something that may be odd at first exposure.
 
 Operations from linear algebra are in a sub-module, `matrixlib.algebra`, as `Matrix` methods attempt to maintain type-agnosticism (and most algebraic functions are specific to numerical objects). The [transpose](https://en.wikipedia.org/wiki/Transpose) is arguably an operation from linear algebra, too, but it is type-agnostic and has broader uses outside of number crunching.
 
