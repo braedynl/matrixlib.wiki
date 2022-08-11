@@ -35,5 +35,3 @@ Meaning, we get to "inherit" a lot of functionality from the standard library th
 As you'll see in the next section, any function that accepts a `Sequence[T]` will also be compatible with matrices.
 
 Due to matrices' interoperability with many of the standard library tools, *a sub-module for mathematical/statistical functions does not exist, and one will likely never be created*, as the `math` and `statistics` modules cover for their absence. Simple operations from linear algebra are provided in the `matrixlib.algebra` sub-module, however, as the standard library does not supply similar tools. There, of course, may be some functions you will want to broadcast across rows or columns, for which the API supplies some convenience methods to get such tasks done.
-
-In the next section, we'll talk about indexing and expand upon the ways to iterate through a matrix.
