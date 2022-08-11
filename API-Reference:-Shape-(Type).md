@@ -12,7 +12,6 @@ This class does not implement a majority of its functionality, since it is inher
 
 ```python
 class Shape(NamedTuple):
-
     nrows: int
     ncols: int
 
