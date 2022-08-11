@@ -12,7 +12,6 @@ This class does not implement a majority of its functionality, since it is inher
 
 ```python
 class Rule(Enum):
-
     ROW: int = 0
     COL: int = 1
 ```
