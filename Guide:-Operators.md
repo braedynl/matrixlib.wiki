@@ -7,7 +7,7 @@ def __operator__(self: Matrix[T], other: Matrix[Any] | Any) -> Matrix[Any]:
 
 Where `operator()` is generally a function that just calls the operator it describes.
 
-With Python's data model, there is currently no "complete" way of type-hinting two objects' interaction with an operator. Because of this, the [`Any`](https://docs.python.org/3/library/typing.html#typing.Any) type is hinted and left up to the user to deduce it for the type checker. See the [typing guide](https://github.com/braedynl/matrixlib/wiki/6.-Guide:-Typing) for more information.
+With Python's data model, there is currently no "complete" way of type-hinting two objects' interaction with an operator. Because of this, the [`Any`](https://docs.python.org/3/library/typing.html#typing.Any) type is hinted and left up to the user to deduce it for the type checker. See the [typing guide](https://github.com/braedynl/matrixlib/wiki/Guide:-Typing) for more information.
 
 ## Support
 
@@ -34,9 +34,9 @@ Since matrices have no clear way of determining whether each element of an opera
 | `a ** b`       | Yes | Yes | Arithmetic |
 | `a << b`       | No  | No  | Arithmetic |
 | `a >> b`       | No  | No  | Arithmetic |
-| `a & b`        | Yes | No  | Comparison |
-| `a ^ b`        | Yes | No  | Comparison |
-| `a \| b`       | Yes | No  | Comparison |
+| `a & b`        | Yes | Yes | Comparison |
+| `a ^ b`        | Yes | Yes | Comparison |
+| `a \| b`       | Yes | Yes | Comparison |
 | `-a`           | Yes | -   | Arithmetic |
 | `+a`           | Yes | -   | Arithmetic |
 | `abs(a)`       | No  | -   | Arithmetic |
