@@ -53,7 +53,7 @@ def new(cls: Type[Matrix], data: list[T], shape: Shape) -> Matrix[T]:
 >
 > The following properties are required to construct a valid matrix:
 > - `data` must be a flattened `list`. That is, the elements of the matrix must be on the shallowest depth. A nested list would imply a matrix that contains `list` instances.
-> - `shape` must be a `Shape`, where the product of its dimensions must equal `len(data)`.
+> - `shape` must be a [`Shape`](https://github.com/braedynl/matrixlib/wiki/API-Reference:-Shape-(Type)), where the product of its dimensions must equal `len(data)`.
 
 ```python
 @classmethod
@@ -206,6 +206,10 @@ def __str__(self: Matrix[T]) -> str:
 ```
 
 > Return a string representation of the matrix
+>
+> Elements of the matrix are organized into right-justified fields of width 10. If an element's string representation goes beyond this width, it will be truncated to 9 characters, using `…` as a suffix. A single space is used to delineate elements.
+>
+> Customizable string formatting (through `__format__()`) is a planned addition. For the time being, custom formatting must be done manually.
 
 ```python
 def __lt__(self: Matrix[T], other: Matrix[Any] | Any) -> Matrix[Any]:
@@ -217,6 +221,10 @@ def __ge__(self: Matrix[T], other: Matrix[Any] | Any) -> Matrix[Any]:
 ```
 
 > Return the mapping of operators `<`, `<=`, `==`, `!=`, `>`, and `>=`, respectively
+>
+> These methods will generally return a matrix of booleans, but as specified by the [data model](https://docs.python.org/3/reference/datamodel.html#object.__lt__), element types are allowed to return anything.
+>
+> Note that the implementation for these methods will break certain algorithms that depend on a true/false result (e.g., `list.index()` for a `list[Matrix]` instance). A common idiom to check for total equality is to do `all(a == b)` for two matrices, `a` and `b`.
 
 ```python
 def __call__(self: Matrix[Callable[P, R]], *args: P.args, **kwargs: P.kwargs) -> Matrix[R]:
@@ -302,7 +310,7 @@ def __or__(self: Matrix[T], other: Matrix[Any] | Any) -> Matrix[bool]:
 
 > Return the mapping of logical AND, XOR, and OR, respectively
 >
-> Reversal is supported for these methods.
+> Reversal and augmented assignment is supported for these methods.
 
 ```python
 def __matmul__(self: Matrix[T], other: Matrix[Any]) -> Matrix[Any]:
