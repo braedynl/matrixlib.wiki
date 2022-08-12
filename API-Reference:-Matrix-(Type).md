@@ -21,8 +21,6 @@ def size(self: Matrix[T]) -> int:
 ```
 
 > The product of the number of rows and columns
->
-> Equivalent to calling `__len__()`.
 
 ```python
 @property
