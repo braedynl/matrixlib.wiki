@@ -4,6 +4,16 @@ Contains the `Matrix` definition, along with its related utility classes and alt
 
 ## Classes
 
+### Exceptions
+
+```python
+class IncompatibilityError(ValueError):
+```
+
+> Raised when an operation cannot proceed due to a failed property requirement of an operand matrix
+
+### Normals
+
 ```python
 class Matrix(Sequence[T]):
 ```
@@ -37,14 +47,6 @@ class Rule(Enum):
 > The values of both members are usable as an index that obtains the corresponding dimension from a shape (or any two-element sequence).
 
 See the [`Enum`](https://docs.python.org/3/library/enum.html) documentation for more details.
-
-### Exceptions
-
-```python
-class IncompatibilityError(ValueError):
-```
-
-> Raised when an operation cannot proceed due to a failed property requirement of an operand matrix
 
 ## Functions
 
