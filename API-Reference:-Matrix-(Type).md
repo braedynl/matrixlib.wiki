@@ -1,40 +1,6 @@
 A sequence type for manipulating arbitrary data types in both one and two dimensions.
 
-The `Matrix` type implements the built-in `collections.abc.Sequence` interface. Unlike NumPy arrays, `Matrix` instances are *mutable*, and will perform certain operations in place - most will additionally return `self`, allowing for methods to be chained.
-
-If you haven't already, reading through the guides is recommended, as this class does not implement a strict two-dimensional interface - something that may be odd at first exposure.
-
-Operations from linear algebra are in a sub-module, `matrixlib.algebra`, as `Matrix` methods attempt to maintain type-agnosticism (and most algebraic functions are specific to numerical objects). The [transpose](https://en.wikipedia.org/wiki/Transpose) is arguably an operation from linear algebra, too, but it is type-agnostic and has broader uses outside of number crunching.
-
-## Properties
-
-```python
-@property
-def shape(self: Matrix[T]) -> Shape:
-```
-
-> A tuple of the matrix's number of rows and columns
-
-```python
-@property
-def size(self: Matrix[T]) -> int:
-```
-
-> The product of the number of rows and columns
-
-```python
-@property
-def nrows(self: Matrix[T]) -> int:
-```
-
-> The matrix's number of rows
-
-```python
-@property
-def ncols(self: Matrix[T]) -> int:
-```
-
-> The matrix's number of columns
+The `Matrix` type implements the built-in `collections.abc.Sequence` interface. Matrices are mutable, and will perform certain operations in place - most will additionally return `self`, allowing for methods to be chained.
 
 ## Class Methods
 
@@ -51,7 +17,7 @@ def new(cls: Type[Matrix], data: list[T], shape: Shape) -> Matrix[T]:
 >
 > The following properties are required to construct a valid matrix:
 > - `data` must be a flattened `list`. That is, the elements of the matrix must be on the shallowest depth. A nested list would imply a matrix that contains `list` instances.
-> - `shape` must be a [`Shape`](https://github.com/braedynl/matrixlib/wiki/API-Reference:-Shape-(Type)), where the product of its dimensions must equal `len(data)`.
+> - `shape` must be a `Shape`, where the product of its dimensions must equal `len(data)`.
 
 ```python
 @classmethod
@@ -69,123 +35,7 @@ def fill_like(cls: Type[Matrix], value: T, other: Matrix) -> Matrix[T]:
 
 ## Instance Methods
 
-```python
-def index(self: Matrix[T], value: T, start: int = 0, stop: int | None = None) -> int:
-```
-
-> Return the index of the first element equal to `value`
->
-> Raises `ValueError` if `value` could not be found in the matrix.
-
-```python
-def count(self: Matrix[T], value: T) -> int:
-```
-
-> Return the number of times `value` appears in the matrix
-
-```python
-def reshape(self: Matrix[T], nrows: int, ncols: int) -> Matrix[T]:
-```
-
-> Re-interpret the matrix's shape
->
-> Raises `ValueError` if any of the given dimensions are negative, or if their product does not equal the matrix's current size.
-
-```python
-def map(self: Matrix[T1], func: Callable[[T1], R]) -> Matrix[R]:
-def map(self: Matrix[T1], func: Callable[[T1, T2], R], other1: Matrix[T2] | T2) -> Matrix[R]:
-def map(self: Matrix[T1], func: Callable[[T1, T2, T3], R], other1: Matrix[T2] | T2, other2: Matrix[T3] | T3) -> Matrix[R]:
-def map(self: Matrix[T1], func: Callable[..., R], *others: Matrix[Tx] | Tx) -> Matrix[R]:
-```
-
-> Map `func` to each element of the matrix to compose a new one, optionally in parallel with elements and/or other matrices
->
-> Raises `IncompatibilityError` if not all matrix operands are identical in size. Non-matrix operands will never raise this exception.
->
-> The operating matrix is always selected for the resultant matrix's shape.
-
-```python
-def apply(self: Matrix[T1], func: Callable[[T1], R]) -> Matrix[R]:
-def apply(self: Matrix[T1], func: Callable[[T1, T2], R], other1: Matrix[T2] | T2) -> Matrix[R]:
-def apply(self: Matrix[T1], func: Callable[[T1, T2, T3], R], other1: Matrix[T2] | T2, other2: Matrix[T3] | T3) -> Matrix[R]:
-def apply(self: Matrix[T1], func: Callable[..., R], *others: Matrix[Tx] | Tx) -> Matrix[R]:
-```
-
-> Apply `func` to each element of the matrix, optionally in parallel with elements and/or other matrices
->
-> Raises `IncompatibilityError` if not all matrix operands are identical in size. Non-matrix operands will never raise this exception.
-
-```python
-def rows(self: Matrix[T]) -> Iterator[Matrix[T]]:
-```
-
-> Return an iterator over the rows of the matrix
-
-```python
-def cols(self: Matrix[T]) -> Iterator[Matrix[T]]:
-```
-
-> Return an iterator over the columns of the matrix
-
-```python
-def replace(self: Matrix[T], old: T, new: T, *, times: int | None = None) -> Matrix[T]:
-```
-
-> Replace elements equal to `old` with `new`
->
-> If `times` is given, only the first `times` occurrences of `old` will be replaced.
->
-> This method considers two objects equal if a comparison by identity or equality is satisfied, meaning that some objects that can only be checked by identity may be replaced through this method (e.g., `math.nan` and similar objects)
-
-```python
-def reverse(self: Matrix[T]) -> Matrix[T]:
-```
-
-> Reverse the matrix's elements in place
-
-```python
-def swap(self: Matrix[T], i: int, j: int, *, by: Rule = Rule.ROW) -> Matrix[T]:
-```
-
-> Swap the two rows or columns beginning at indices `i` and `j`
->
-> Note that, due to how `Matrix` stores its data, swapping is performed in linear time with respect to the specified dimension.
-
-```python
-def flip(self: Matrix[T], *, by: Rule = Rule.ROW) -> Matrix[T]:
-```
-
-> Reverse the matrix's rows or columns in place
->
-> If the operating matrix is a row or column vector, it's recommended to use `reverse()` for better performance.
-
-```python
-def flatten(self: Matrix[T]) -> Matrix[T]:
-```
-
-> Flatten the matrix in place
-
-```python
-def transpose(self: Matrix[T]) -> Matrix[T]:
-```
-
-> Transpose the matrix in place
-
-```python
-def stack(self: Matrix[T], other: Matrix[T], *, by: Rule = Rule.ROW) -> Matrix[T]:
-```
-
-> Stack another matrix onto the operating matrix by row or column
->
-> Raises `IncompatibilityError` is the opposite dimension corresponding to the given rule is unequal between the operand matrices.
-
-```python
-def copy(self: Matrix[T], *, deep: bool = False) -> Matrix[T]:
-```
-
-> Return a shallow or deep copy of the matrix
-
-## Special Methods
+### Specials
 
 ```python
 def __init__(self: Matrix[T], values: Iterable[T], nrows: int, ncols: int) -> None:
@@ -346,3 +196,151 @@ def __deepcopy__(self: Matrix[T], memo: dict[int, Any] | None = None) -> Matrix[
 ```
 
 > Return a deep copy of the matrix
+
+### Properties
+
+```python
+@property
+def shape(self: Matrix[T]) -> Shape:
+```
+
+> A tuple of the matrix's number of rows and columns
+
+```python
+@property
+def size(self: Matrix[T]) -> int:
+```
+
+> The product of the number of rows and columns
+
+```python
+@property
+def nrows(self: Matrix[T]) -> int:
+```
+
+> The matrix's number of rows
+
+```python
+@property
+def ncols(self: Matrix[T]) -> int:
+```
+
+> The matrix's number of columns
+
+### Normals
+
+```python
+def index(self: Matrix[T], value: T, start: int = 0, stop: int | None = None) -> int:
+```
+
+> Return the index of the first element equal to `value`
+>
+> Raises `ValueError` if `value` could not be found in the matrix.
+
+```python
+def count(self: Matrix[T], value: T) -> int:
+```
+
+> Return the number of times `value` appears in the matrix
+
+```python
+def reshape(self: Matrix[T], nrows: int, ncols: int) -> Matrix[T]:
+```
+
+> Re-interpret the matrix's shape
+>
+> Raises `ValueError` if any of the given dimensions are negative, or if their product does not equal the matrix's current size.
+
+```python
+def map(self: Matrix[T1], func: Callable[[T1], R]) -> Matrix[R]:
+def map(self: Matrix[T1], func: Callable[[T1, T2], R], other1: Matrix[T2] | T2) -> Matrix[R]:
+def map(self: Matrix[T1], func: Callable[[T1, T2, T3], R], other1: Matrix[T2] | T2, other2: Matrix[T3] | T3) -> Matrix[R]:
+def map(self: Matrix[T1], func: Callable[..., R], *others: Matrix[Tx] | Tx) -> Matrix[R]:
+```
+
+> Map `func` to each element of the matrix to compose a new one, optionally in parallel with elements and/or other matrices
+>
+> Raises `IncompatibilityError` if not all matrix operands are identical in size. Non-matrix operands will never raise this exception.
+>
+> The operating matrix is always selected for the resultant matrix's shape.
+
+```python
+def apply(self: Matrix[T1], func: Callable[[T1], R]) -> Matrix[R]:
+def apply(self: Matrix[T1], func: Callable[[T1, T2], R], other1: Matrix[T2] | T2) -> Matrix[R]:
+def apply(self: Matrix[T1], func: Callable[[T1, T2, T3], R], other1: Matrix[T2] | T2, other2: Matrix[T3] | T3) -> Matrix[R]:
+def apply(self: Matrix[T1], func: Callable[..., R], *others: Matrix[Tx] | Tx) -> Matrix[R]:
+```
+
+> Apply `func` to each element of the matrix, optionally in parallel with elements and/or other matrices
+>
+> Raises `IncompatibilityError` if not all matrix operands are identical in size. Non-matrix operands will never raise this exception.
+
+```python
+def rows(self: Matrix[T]) -> Iterator[Matrix[T]]:
+```
+
+> Return an iterator over the rows of the matrix
+
+```python
+def cols(self: Matrix[T]) -> Iterator[Matrix[T]]:
+```
+
+> Return an iterator over the columns of the matrix
+
+```python
+def replace(self: Matrix[T], old: T, new: T, *, times: int | None = None) -> Matrix[T]:
+```
+
+> Replace elements equal to `old` with `new`
+>
+> If `times` is given, only the first `times` occurrences of `old` will be replaced.
+>
+> This method considers two objects equal if a comparison by identity or equality is satisfied, meaning that some objects that can only be checked by identity may be replaced through this method (e.g., `math.nan` and similar objects)
+
+```python
+def reverse(self: Matrix[T]) -> Matrix[T]:
+```
+
+> Reverse the matrix's elements in place
+
+```python
+def swap(self: Matrix[T], i: int, j: int, *, by: Rule = Rule.ROW) -> Matrix[T]:
+```
+
+> Swap the two rows or columns beginning at indices `i` and `j`
+>
+> Note that, due to how `Matrix` stores its data, swapping is performed in linear time with respect to the specified dimension.
+
+```python
+def flip(self: Matrix[T], *, by: Rule = Rule.ROW) -> Matrix[T]:
+```
+
+> Reverse the matrix's rows or columns in place
+>
+> If the operating matrix is a row or column vector, it's recommended to use `reverse()` for better performance.
+
+```python
+def flatten(self: Matrix[T]) -> Matrix[T]:
+```
+
+> Flatten the matrix in place
+
+```python
+def transpose(self: Matrix[T]) -> Matrix[T]:
+```
+
+> Transpose the matrix in place
+
+```python
+def stack(self: Matrix[T], other: Matrix[T], *, by: Rule = Rule.ROW) -> Matrix[T]:
+```
+
+> Stack another matrix onto the operating matrix by row or column
+>
+> Raises `IncompatibilityError` is the opposite dimension corresponding to the given rule is unequal between the operand matrices.
+
+```python
+def copy(self: Matrix[T], *, deep: bool = False) -> Matrix[T]:
+```
+
+> Return a shallow or deep copy of the matrix
