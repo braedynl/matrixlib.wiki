@@ -4,7 +4,6 @@ There is, unfortunately, a limitation when it comes to hinting comparison and ar
 
 ```python
 def __add__(self: Matrix[T], other: Matrix[Any] | Any) -> Matrix[Any]:
-    ...
 ```
 
 The reason being that hinting two objects' interaction with an operator is not entirely doable at the moment. This can *almost* be accomplished with protocols:
@@ -105,3 +104,9 @@ The matrix multiplication operator (`@`) unfortunately resorts to using `Any` ty
 | ghhhhiiii… gghhhhhii… ggghhhhhh… |
 (3 × 3)
 ```
+
+For a "valid" matrix product, [Wikipedia](https://en.wikipedia.org/wiki/Matrix_multiplication) describes that, in general...
+
+> ...the entries are numbers, but they may be any kind of mathematical objects for which an addition and a multiplication are defined, that are associative, and such that the addition is commutative, and the multiplication is distributive with respect to the addition.
+
+The `__matmul__()` implementation tries its best at being type-agnostic, so products like the above are sometimes possible (though, for strings and integers, specifically, it may not be very efficient due to the cost of `str.__add__()`).
