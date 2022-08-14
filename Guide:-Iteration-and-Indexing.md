@@ -2,8 +2,6 @@ There is one, fundamental idea to the entirety of the matrix API:
 
 > `Matrix` is a type of `Sequence[T]`, not a type of `Sequence[Sequence[T]]`. It only "fakes" being two-dimensional.
 
-In the section below, we'll walk through some of the ways to iterate and index a matrix.
-
 Default iteration through a matrix instance (that is, calling its `__iter__()`) will, somewhat unintuitively, give you back the elements in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order):
 
 ```python
@@ -39,7 +37,7 @@ This also means that traditional indexing by a single integer is accepted and wo
 6
 ```
 
-As you could probably deduce from the snippet above, calling `__len__()` will return the matrix's *size* (that is, its number of rows multiplied by its number of columns). You can also access the size through an attribute, `size`, and specific dimensions with `nrows` or `ncols`.
+Calling `__len__()` will return the matrix's *size* (that is, its number of rows multiplied by its number of columns). You can also access the size through an attribute, `size`, and specific dimensions with `nrows` or `ncols`.
 
 Convenient, iterative access to each row and column is exposed through the `rows()` and `cols()` methods - they return iterators that yield [shallow copies](https://docs.python.org/3/library/copy.html) of the data over specific slices of the matrix.
 
@@ -110,12 +108,12 @@ Though, using `rows()` and `cols()` is recommended for iterative access like thi
 
 ```python
 >>> from math import isclose
->>> from matrixlib.algebra import norm  # More on this module later
+>>> from matrixlib.algebra import norm
 >>>
 >>> for i, row in enumerate(m.rows()):  # Mutating the rows or columns is often where
 ...     m[i, :] = (row / norm(row))     # you'll need the index
 ...
->>> 
+>>>
 >>> print(m)
 | 0.2672612… 0.5345224… 0.8017837… |
 | 0.4558423… 0.5698028… 0.6837634… |
