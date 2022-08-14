@@ -2,6 +2,8 @@ A sequence type for manipulating arbitrary data types in both one and two dimens
 
 The `Matrix` type implements the built-in `collections.abc.Sequence` interface. Matrices are mutable, and will perform certain operations in place - most will additionally return `self`, allowing for methods to be chained.
 
+This class behaves like a `Sequence[T]`, but interfaces `Sequence[Sequence[T]]`-like functionality. Indexing and iteration is always done in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) unless stated otherwise.
+
 ## Class Methods
 
 ```python
@@ -274,6 +276,12 @@ def apply(self: Matrix[T1], func: Callable[..., R], *others: Matrix[Tx] | Tx) ->
 > Apply `func` to each element of the matrix, optionally in parallel with elements and/or other matrices
 >
 > Raises `IncompatibilityError` if not all matrix operands are identical in size. Non-matrix operands will never raise this exception.
+
+```python
+def vals(self: Matrix[T], *, by: Rule = Rule.ROW) -> Iterator[T]:
+```
+
+> Return an iterator over the values of the matrix in row or column-major order
 
 ```python
 def rows(self: Matrix[T]) -> Iterator[Matrix[T]]:
