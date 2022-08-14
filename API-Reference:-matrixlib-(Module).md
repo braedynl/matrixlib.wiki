@@ -21,6 +21,8 @@ class Matrix(Sequence[T]):
 > A sequence type for manipulating arbitrary data types in both one and two dimensions.
 >
 > The `Matrix` type implements the built-in `collections.abc.Sequence` interface. Matrices are mutable, and will perform certain operations in place - most will additionally return `self`, allowing for methods to be chained.
+>
+> This class behaves like a `Sequence[T]`, but interfaces `Sequence[Sequence[T]]`-like functionality. Indexing and iteration is always done in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) unless stated otherwise.
 
 See the [`Matrix`](https://github.com/braedynl/matrixlib/wiki/API-Reference:-Matrix-(Type)) and [`Sequence`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence) documentation for more details.
 
