@@ -1,10 +1,10 @@
 # MatrixLib
 
-A basic set of utilities for storing and manipulating data in two dimensions.
+A basic set of utilities for storing and manipulating data in ≤ 2 dimensions.
 
-This library aims to be a "natural" extension to the core Python tool set - similar to the [fractions](https://docs.python.org/3/library/fractions.html) module of the standard library, but centered around matrices. Everything contained within this library is, and will always be, written in Python alone.
+This library aims to be a "natural" extension to the core Python tool set - similar to the [`fractions`](https://docs.python.org/3/library/fractions.html) module of the standard library, but centered around matrices. Everything contained within this library is, and will always be, written in Python alone.
 
-The intent, here, is **not** to provide a substitute for [NumPy](https://numpy.org/). While there may be similarities in certain parts of the API, NumPy should always be the choice for vectorization in larger applications - especially for representing data in more than two dimensions. The tools provided in this library aim towards smaller applications that involve matrices, roughly at the level of graphing/scientific calculators.
+The intent, here, is **not** to provide a substitute for [NumPy](https://numpy.org/). While there may be similarities in certain parts of the API, NumPy should always be the choice for efficient data storage and vectorization in larger applications - especially in more than two dimensions. The tools provided in this library aim towards smaller applications that wish to manipulate objects in two dimensions, without much concern for speed.
 
 ## Getting Started
 
