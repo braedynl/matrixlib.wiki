@@ -1,18 +1,8 @@
-A basic set of utilities for storing and manipulating data in two dimensions.
+A basic set of utilities for storing and manipulating data in ≤ 2 dimensions.
 
 Contains the `Matrix` definition, along with its related utility classes and alternate constructors.
 
 ## Classes
-
-### Exceptions
-
-```python
-class IncompatibilityError(ValueError):
-```
-
-> Raised when an operation cannot proceed due to a failed property requirement of an operand matrix
-
-### Normals
 
 ```python
 class Matrix(Sequence[T]):
@@ -34,7 +24,7 @@ class Shape(NamedTuple):
 >
 > A named tuple of two integer fields, `nrows` and `ncols`.
 >
-> Note that there is no validation of arguments on construction - the limits of valid dimensions are left up the matrix implementation, meaning that negative dimensions are free to be interpreted by sub-classes.
+> Note that there is no validation of arguments on construction - the limits of valid dimensions are left up the matrix implementation.
 
 See the [`NamedTuple`](https://docs.python.org/3/library/typing.html#typing.NamedTuple) documentation for more details.
 
