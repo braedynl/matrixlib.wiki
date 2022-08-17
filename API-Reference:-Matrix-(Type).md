@@ -289,12 +289,6 @@ def apply(self: Matrix[T1], func: Callable[..., R], *others: Matrix[Tx] | Tx) ->
 > Raises `ValueError` if not all matrix operands are identical in size. Non-matrix operands will never raise this exception.
 
 ```python
-def vals(self: Matrix[T], *, by: Rule = Rule.ROW) -> Iterator[T]:
-```
-
-> Return an iterator over the elements of the matrix in row or column-major order
-
-```python
 def rows(self: Matrix[T]) -> Iterator[Matrix[T]]:
 ```
 
