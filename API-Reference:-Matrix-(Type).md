@@ -4,6 +4,24 @@ The `Matrix` type implements the built-in `collections.abc.Sequence` interface. 
 
 This class behaves like a `Sequence[T]`, but interfaces `Sequence[Sequence[T]]`-like functionality. Indexing and iteration is always done in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) unless stated otherwise.
 
+## Attributes
+
+```python
+data: list[T]
+```
+
+> The elements of the matrix, laid out in row-major order
+>
+> Should be treated as read-only.
+
+```python
+shape: Shape
+```
+
+> A named tuple of the matrix's number of rows and columns
+>
+> Should be treated as read-only.
+
 ## Class Methods
 
 ```python
@@ -99,26 +117,26 @@ def __getitem__(self: Matrix[T], key: tuple[slice, slice]) -> Matrix[T]:
 
 > Return the element or sub-matrix corresponding to `key`
 >
-> If the `key` is an integer or slice, it is treated as if it is indexing the flattened matrix, returning the corresponding value(s) in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order). A slice will always return a new matrix of shape `(1, N)`, where `N` is the length of the slice's range.
->
-> If the `key` is a tuple, the first index is applied against the rows, while the second is applied against the columns. A tuple of two integers, `(i, j)`, will return the element at column `j`, within row `i`. All other tuple variations will return a new sub-matrix of shape `(M, N)`, where `M` is the length of the first slice's range, and `N` is the length of the second slice's range - either becomes 1 if the sub-key is an integer.
+> If `key` is an integer or slice, it is treated as if it is indexing the flattened matrix, returning the corresponding value(s). A slice will always return a new matrix of shape `(1, N)`, where `N` is the length of the slice's range.
+> 
+> If `key` is a tuple, the first index is applied against the rows, while the second is applied against the columns. A tuple of two integers, `(i, j)`, will return the element at row `i`, column `j`. All other tuple variations will return a new sub-matrix of shape `(M, N)`, where `M` is the length of the first slice's range, and `N` is the length of the second slice's range - either becomes 1 if the sub-key is an integer.
 
 ```python
 def __setitem__(self: Matrix[T], key: int, value: T) -> None:
-def __setitem__(self: Matrix[T], key: slice, value: Iterable[T]) -> None:
+def __setitem__(self: Matrix[T], key: slice, value: Matrix[T] | T) -> None:
 def __setitem__(self: Matrix[T], key: tuple[int, int], value: T) -> None:
-def __setitem__(self: Matrix[T], key: tuple[int, slice], value: Iterable[T]) -> None:
-def __setitem__(self: Matrix[T], key: tuple[slice, int], value: Iterable[T]) -> None:
-def __setitem__(self: Matrix[T], key: tuple[slice, slice], value: Iterable[T]) -> None:
+def __setitem__(self: Matrix[T], key: tuple[int, slice], value: Matrix[T] | T) -> None:
+def __setitem__(self: Matrix[T], key: tuple[slice, int], value: Matrix[T] | T) -> None:
+def __setitem__(self: Matrix[T], key: tuple[slice, slice], value: Matrix[T] | T) -> None:
 ```
 
 > Overwrite the element or sub-matrix corresponding to `key` with `value`
-> 
-> If the `key` is an integer or slice, it is treated as if it is indexing the flattened matrix, overwriting the corresponding value(s) in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order).
 >
-> If the `key` is a tuple, the first index is applied against the rows, while the second is applied against the columns. A tuple of two integers, `(i, j)`, will overwrite the element at column `j`, within row `i`. All other tuple variations will overwrite a sub-matrix of shape `(M, N)`, where `M` is the length of the first slice's range, and `N` is the length of the second slice's range - either becomes 1 if the sub-key is an integer.
+> If `key` is an integer or slice, it is treated as if it is indexing the flattened matrix, overwriting the corresponding value(s).
 >
-> If overwriting a range of values using a slice or tuple of slices, this method will take as many elements from `value` as it can, stopping if there are not enough values within the iterable to overwrite the entire range, while the remaining elements stay unaltered. Note that this is different from how built-in `list` handles slice assignment - as a shorter iterable will trim the unselected elements from the end of the list.
+> If `key` is a tuple, the first index is applied against the rows, while the second is applied against the columns. A tuple of two integers, `(i, j)`, will overwrite the element at row `i`, column `j`. All other tuple variations will overwrite a sub-matrix of shape `(M, N)`, where `M` is the length of the first slice's range, and `N` is the length of the second slice's range - either becomes 1 if the sub-key is an integer.
+>
+> If the key is any variation of a slice, `value` is expected to be a matrix of identical size to the key's selected range. If `value` is not a matrix, it's assumed to be an element, and will instead be repeated across the key's selection.
 
 ```python
 def __iter__(self: Matrix[T]) -> Iterator[T]:
@@ -158,7 +176,7 @@ def __xor__(self: Matrix[T], other: Matrix[Any] | Any) -> Matrix[bool]:
 def __or__(self: Matrix[T], other: Matrix[Any] | Any) -> Matrix[bool]:
 ```
 
-> Return the mapping of logical AND, XOR, and OR, respectively
+> Return the mapping of logical and, xor, and or, respectively
 >
 > Reversal and augmented assignment is supported for these methods.
 
@@ -185,7 +203,7 @@ def __pos__(self: Matrix[T]) -> Matrix[Any]:
 def __invert__(self: Matrix[T]) -> Matrix[bool]:
 ```
 
-> Return the mapping of logical NOT
+> Return the mapping of logical not
 
 ```python
 def __copy__(self: Matrix[T]) -> Matrix[T]:
@@ -200,13 +218,6 @@ def __deepcopy__(self: Matrix[T], memo: dict[int, Any] | None = None) -> Matrix[
 > Return a deep copy of the matrix
 
 ### Properties
-
-```python
-@property
-def shape(self: Matrix[T]) -> Shape:
-```
-
-> A tuple of the matrix's number of rows and columns
 
 ```python
 @property
@@ -260,9 +271,9 @@ def map(self: Matrix[T1], func: Callable[[T1, T2, T3], R], other1: Matrix[T2] | 
 def map(self: Matrix[T1], func: Callable[..., R], *others: Matrix[Tx] | Tx) -> Matrix[R]:
 ```
 
-> Map `func` to each element of the matrix to compose a new one, optionally in parallel with elements and/or other matrices
+> Map `func` onto the matrix to compose a new one, optionally in parallel with elements and/or other matrices
 >
-> Raises `IncompatibilityError` if not all matrix operands are identical in size. Non-matrix operands will never raise this exception.
+> Raises `ValueError` if not all matrix operands are identical in size. Non-matrix operands will never raise this exception.
 >
 > The operating matrix is always selected for the resultant matrix's shape.
 
@@ -273,15 +284,15 @@ def apply(self: Matrix[T1], func: Callable[[T1, T2, T3], R], other1: Matrix[T2] 
 def apply(self: Matrix[T1], func: Callable[..., R], *others: Matrix[Tx] | Tx) -> Matrix[R]:
 ```
 
-> Apply `func` to each element of the matrix, optionally in parallel with elements and/or other matrices
+> Map `func` onto the matrix in place, optionally in parallel with elements and/or other matrices
 >
-> Raises `IncompatibilityError` if not all matrix operands are identical in size. Non-matrix operands will never raise this exception.
+> Raises `ValueError` if not all matrix operands are identical in size. Non-matrix operands will never raise this exception.
 
 ```python
 def vals(self: Matrix[T], *, by: Rule = Rule.ROW) -> Iterator[T]:
 ```
 
-> Return an iterator over the values of the matrix in row or column-major order
+> Return an iterator over the elements of the matrix in row or column-major order
 
 ```python
 def rows(self: Matrix[T]) -> Iterator[Matrix[T]]:
@@ -324,14 +335,14 @@ def flip(self: Matrix[T], *, by: Rule = Rule.ROW) -> Matrix[T]:
 ```
 
 > Reverse the matrix's rows or columns in place
->
-> If the operating matrix is a row or column vector, it's recommended to use `reverse()` for better performance.
 
 ```python
 def flatten(self: Matrix[T]) -> Matrix[T]:
 ```
 
-> Flatten the matrix in place
+> Re-shape the matrix to a row or column vector
+>
+> If flattened to a column vector, the elements are put into column-major order.
 
 ```python
 def transpose(self: Matrix[T]) -> Matrix[T]:
@@ -343,9 +354,9 @@ def transpose(self: Matrix[T]) -> Matrix[T]:
 def stack(self: Matrix[T], other: Matrix[T], *, by: Rule = Rule.ROW) -> Matrix[T]:
 ```
 
-> Stack another matrix onto the operating matrix by row or column
+> Stack another matrix by row or column
 >
-> Raises `IncompatibilityError` is the opposite dimension corresponding to the given rule is unequal between the operand matrices.
+> Raises `ValueError` is the opposite dimension corresponding to the given rule differs between the operand matrices.
 
 ```python
 def copy(self: Matrix[T], *, deep: bool = False) -> Matrix[T]:
