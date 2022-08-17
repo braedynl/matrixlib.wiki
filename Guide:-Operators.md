@@ -1,4 +1,4 @@
-The `Matrix` class overloads all of the comparison operators, and most arithmetic operators. All supported operators of either type (except `@`) are simply wrappers of the `Matrix.map()` or `Matrix.apply()` methods, with a definition that looks vaguely like:
+The `Matrix` class overloads all of the comparison operators, and most arithmetic operators. All supported operators of either type (except `@`) are simply wrappers of the [`Matrix.map()` or `Matrix.apply()`](https://github.com/braedynl/matrixlib/wiki/API-Reference:-Matrix-(Type)#normals) methods, with a definition that looks vaguely like:
 
 ```python
 def __operator__(self: Matrix[T], other: Matrix[Any] | Any) -> Matrix[Any]:
@@ -52,7 +52,7 @@ The two "function operators", `divmod()` and `abs()`, are not supported as to av
 
 The `@` operator is the stand-out of the group, as it is the only operator that does not have a "traditional" element-wise meaning. As you could probably guess, it performs matrix multiplication. This interpretation has two important consequences to keep note of:
 - The right-hand side operand must be a `Matrix` instance. Non-matrix operands will give `NotImplemented`.
-- The augmented assignment variant (`@=`) will alter the shape of the left-hand side matrix.
+- The augmented assignment variant (`@=`) may alter the shape of the left-hand side matrix.
 
 The implementation for this method is a simple generalization of the [naive matrix multiplication algorithm](https://en.wikipedia.org/wiki/Matrix_multiplication_algorithm#Iterative_algorithm). The summation is performed using [`functools.reduce()`](https://docs.python.org/3/library/functools.html#functools.reduce) (with [`operator.add()`](https://docs.python.org/3/library/operator.html#operator.add)), allowing for a wider variety of types to participate.
 
@@ -62,7 +62,7 @@ Parallelism for this method is currently unsupported, though it is in considerat
 
 Since most operators rely on `Matrix.map()` or `Matrix.apply()`, they inherit the safety measure that is put in place by them:
 
-> Matrices are considered safely operable if they have matching **sizes**.
+> [`ValueError` is raised] if not all matrix operands are identical in **size**.
 
 Not shapes - **sizes**. This is done to lessen the amount of re-shaping one would have to do to compose a mapping that is limited to equally-shaped matrices, while being a bit more restrictive than the built-in `map()` or `zip()` functions (which iterate until the shortest of their operands has been exhausted). For example, a row and column vector of equal size are entirely compatible under this system:
 
@@ -111,16 +111,18 @@ You can think of the matrices as being mapped over their flattened selves, where
 The exception to this rule is, again, the `@` operator. Unlike the others, it does not bend the rules of linear algebra, and instead checks for equal inner dimensions:
 
 ```python
->>> c = a @ b  # Using the matrices from the above snippet
+>>> c = a @ b
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
-  File "C:\Home\matrixlib\matrixlib\__init__.py", line 917, in __matmul__
-    items, shape = matmul(self, other)
-  File "C:\Home\matrixlib\matrixlib\__init__.py", line 220, in matmul
-    raise IncompatibilityError("operand matrices must have equal inner dimensions")
-matrixlib.IncompatibilityError: operand matrices must have equal inner dimensions
+  File "C:\Home\matrixlib\matrixlib\__init__.py", line 563, in __matmul__    
+    items, shape = matmul_iterator(self, other)
+  File "C:\Home\matrixlib\matrixlib\__init__.py", line 91, in matmul_iterator
+    raise ValueError("matrices must have equal inner dimensions")
+ValueError: matrices must have equal inner dimensions
 ```
 
-That is, for the matrix product $C = AB$, the matrix $A$ must have a number of columns equal to the number of rows of $B$.
+That is, for the matrix product $C = AB$, matrix $A$ must have a number of columns equal to the number of rows of $B$.
 
 $$ C_{(m \times p)} = A_{(m \times n)} B_{(n \times p)} $$
+
+The product is a matrix whose shape is equal $A$'s number of rows, followed by $B$'s number of columns.
