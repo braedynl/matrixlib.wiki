@@ -7,3 +7,5 @@ Handling irregular shapes was an initial design consideration for the API, but i
 ## What about arrays of higher dimensionality? (e.g., Tensors?)
 
 If you require higher-dimensional shapes, then [NumPy](https://numpy.org/) is almost certainly going to be what you'll want to use. `Matrix` is strictly one/two-dimensional so that it doesn't need to handle the extra overhead associated with variable dimensionality.
+
+Higher-dimensional shapes can be "simulated" by creating a matrix that contains other matrices or sequences, though you'll find that using the API becomes (deliberately) difficult, since there are methods that use the presence of a matrix or sequence type as a delimiter for certain behaviors.
