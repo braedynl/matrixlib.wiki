@@ -1,8 +1,8 @@
-The `Matrix` class overloads all of the comparison operators, and most arithmetic operators. All supported operators of either type (except `@`) are simply wrappers of the [`Matrix.map()` or `Matrix.apply()`](https://github.com/braedynl/matrixlib/wiki/API-Reference:-Matrix-(Type)#normals) methods, with a definition that looks vaguely like:
+The `Matrix` class overloads all of the comparison operators, and most arithmetic operators. All supported operators of either type (except `@`) are simply wrappers of the `Matrix.flat_map()` method, with a definition that looks vaguely like:
 
 ```python
-def __operator__(self: Matrix[T], other: Matrix[Any] | Any) -> Matrix[Any]:
-    return self.map(operator, other)  # self.apply() if in-place
+def __operator__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
+    return self.copy().flat_map(operator, other)
 ```
 
 Where `operator()` is generally a function that just calls the operator it describes.
@@ -44,7 +44,7 @@ Since matrices have no clear way of determining whether each element of an opera
 
 All operators marked as being a "comparison" type will generally return a matrix of booleans. The bitwise operators, `&`, `^`, `|`, and `~` are re-interpreted as being logical AND, XOR, OR and NOT, respectively, and are guaranteed to return a matrix of booleans at all times. The standard comparison operators, `<`, `<=`, `==`, `!=`, `>` and `>=` are left up to interpretation by the contained elements, and may return other types, as specified by the [data model](https://docs.python.org/3/reference/datamodel.html#object.__lt__).
 
-You'll notice that the bitwise operators that weren't mentioned prior, `<<` and `>>`, are not supported. This is done to avoid inconsistency with the other bitwise operators. An element-wise left or right shift can be easily broadcasted via the `Matrix.map()` or `Matrix.apply()` methods if needed.
+You'll notice that the bitwise operators that weren't mentioned prior, `<<` and `>>`, are not supported. This is done to avoid inconsistency with the other bitwise operators. An element-wise left or right shift can be easily broadcasted via the `Matrix.flat_map()` method if needed.
 
 The two "function operators", `divmod()` and `abs()`, are not supported as to avoid confusion with their interpretation. Both are often used on elemental types (like a numeric), and as such, the ambiguity of whether these operations get broadcasted or applied against a demotion of the matrix is avoided by leaving them undefined. Like left and right shift, both can be broadcasted through an alternative method.
 
@@ -60,11 +60,13 @@ Parallelism for this method is currently unsupported, though it is in considerat
 
 ## Safety
 
-Since most operators rely on `Matrix.map()` or `Matrix.apply()`, they inherit the safety measure that is put in place by them:
+Since most operators rely on `Matrix.flat_map()`, they inherit the safety measure that is put in place by it:
 
-> [`ValueError` is raised] if not all matrix operands are identical in **size**.
+> ...`ValueError` [is raised] if operand sequences differ in size.
 
-Not shapes - **sizes**. This is done to lessen the amount of re-shaping one would have to do to compose a mapping that is limited to equally-shaped matrices, while being a bit more restrictive than the built-in `map()` or `zip()` functions (which iterate until the shortest of their operands has been exhausted). For example, a row and column vector of equal size are entirely compatible under this system:
+Not shape - **size**. This is done to lessen the amount of re-shaping one would have to do to compose a mapping that is limited to equally-shaped matrices, while being a bit more restrictive than the built-in `map()` or `zip()` functions (which iterate until the shortest of their operands has been exhausted). This also allows other sequence types to participate, meaning that a matrix can operate with containers like `list` or `tuple`.
+
+One of the largest benefits to this leniency is compatibility between row and column vectors:
 
 ```python
 >>> a = Matrix([
@@ -86,7 +88,7 @@ Not shapes - **sizes**. This is done to lessen the amount of re-shaping one woul
 (3 × 1)
 ```
 
-As well as some other strange mixing of shapes you may not expect to be operable:
+As well as some other strange mixing of shapes you may not expect to be operable, so long as their sizes match:
 
 ```python
 >>> a = Matrix([
@@ -106,7 +108,7 @@ As well as some other strange mixing of shapes you may not expect to be operable
 (2 × 2)
 ```
 
-You can think of the matrices as being mapped over their flattened selves, where the resultant values are then inserted to a new matrix of equal shape to the left-hand side matrix.
+The resulting shape will always be equivalent to the shape of the left-hand side matrix.
 
 The exception to this rule is, again, the `@` operator. Unlike the others, it does not bend the rules of linear algebra, and instead checks for equal inner dimensions:
 
@@ -114,10 +116,8 @@ The exception to this rule is, again, the `@` operator. Unlike the others, it do
 >>> c = a @ b
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
-  File "C:\Home\matrixlib\matrixlib\__init__.py", line 563, in __matmul__    
-    items, shape = matmul_iterator(self, other)
-  File "C:\Home\matrixlib\matrixlib\__init__.py", line 91, in matmul_iterator
-    raise ValueError("matrices must have equal inner dimensions")
+  File "C:\Home\matrixlib\matrixlib\__init__.py", line 734, in __matmul__
+    raise ValueError("matrices must have equal inner dimensions")        
 ValueError: matrices must have equal inner dimensions
 ```
 
