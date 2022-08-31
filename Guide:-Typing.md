@@ -3,7 +3,8 @@ MatrixLib was built with typing support in mind from the very beginning. Usage o
 There is, unfortunately, a limitation when it comes to hinting comparison and arithmetic operator overloads at this time. Most will look something like this:
 
 ```python
-def __add__(self: Matrix[T], other: Matrix[Any] | Any) -> Matrix[Any]:
+def __add__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
+    return self.copy().flat_map(operator.add, other)
 ```
 
 The reason being that hinting two objects' interaction with an operator is not entirely doable at the moment. This can *almost* be accomplished with protocols:
