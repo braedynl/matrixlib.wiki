@@ -51,6 +51,12 @@ def true_name(self) -> str:
 ### Normals
 
 ```python
+def subshape(self, shape: Shape) -> Shape:
+```
+
+> Return the rule's shape given the matrix's shape
+
+```python
 def serialize(self, index: int, shape: Shape) -> tuple[int, int, int]:
 ```
 
