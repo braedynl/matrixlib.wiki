@@ -17,6 +17,12 @@ data: list[int]
 ### Specials
 
 ```python
+def __init__(self, nrows: int = 0, ncols: int = 0) -> None:
+```
+
+> Construct a shape from its two dimensions
+
+```python
 def __repr__(self) -> str:
 ```
 
