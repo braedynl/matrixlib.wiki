@@ -1,7 +1,7 @@
 Default iteration through a matrix instance (that is, calling its `__iter__()`) will, somewhat unintuitively, give you back the elements in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order):
 
 ```python
->>> from matrixlib import Matrix
+>>> from matrixlib import Matrix, Rule
 >>>
 >>> m = Matrix([  # This matrix will be used throughout this section
 ...     1, 2, 3,
@@ -61,7 +61,7 @@ The slicing boundaries function as you would expect in this regard:
 Indexing via an integer or slice is commonly referred to as "1D indexing" in many parts of the documentation. It's the fastest way to index a matrix, as 2D indexing (coming up next) has to go through further type checks and boundary validation. Calculating a 2D index's 1D equivalent and passing that to `__getitem__()` is significantly faster than using the 2D indexing syntax:
 
 ```python
->>> from timeit import timeit
+>>> from timeit import timeit  # Results may vary
 >>>
 >>> timeit("m[1 * m.ncols + 2]", globals=globals())
 0.490677300025709
@@ -79,14 +79,14 @@ Though 2D indexing is much safer, and a lot easier to look at:
 >>> m[0, 4]
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
-  File "C:\Home\matrixlib\matrixlib\__init__.py", line 385, in __getitem__
-    (mi, ix), (mj, jx) = indices(key, nrows, ncols)
-  File "C:\Home\matrixlib\matrixlib\__init__.py", line 154, in indices
-    raise IndexError(f"column index out of range: there are {ncols} columns but index was {colkey}") from None
-IndexError: column index out of range: there are 3 columns but index was 4
+  File "C:\Home\matrixlib\matrixlib\__init__.py", line 484, in __getitem__
+    j = shape.resolve_index(colkey, by=Rule.COL)
+  File "C:\Home\matrixlib\matrixlib\__init__.py", line 218, in resolve_index
+    raise IndexError(f"there are {n} {name}s but index is {key}")
+IndexError: there are 3 columns but index is 4
 ```
 
-Fast, iterative access to each row or column is exposed through `rows()` and `cols()` - they return iterators that yield shallow copies of the data over specific pieces of the matrix:
+Fast, iterative access to each row or column is exposed through `slices()` - it returns an iterator that yields shallow copies of the data over a specified direction:
 
 ```python
 >>> print(m)
@@ -96,7 +96,7 @@ Fast, iterative access to each row or column is exposed through `rows()` and `co
 ```
 
 ```python
->>> for row in m.rows():
+>>> for row in m.slices(by=Rule.ROW):  # Row-rule is the default
 ...     print(row)
 ... 
 |          1          2          3 |
@@ -106,7 +106,7 @@ Fast, iterative access to each row or column is exposed through `rows()` and `co
 ```
 
 ```python
->>> for col in m.cols():
+>>> for col in m.slices(by=Rule.COL):
 ...     print(col)
 ... 
 |          1 |
@@ -163,7 +163,7 @@ More concretely stated, the first index is applied to the rows, while the second
 5
 ```
 
-All other tuple variations return a new sub-matrix of shape `(M, N)`, where `M` is the length of the first slice's range, and `N` is the length of the second slice's range - either just becomes 1 if an integer.
+All other tuple variations return a new sub-matrix of shape `(M, N)`, where `M` is the length of the first slice's range, and `N` is the length of the second slice's range - integers are treated as length 1 slices if mixed with at least one other slice.
 
 ```python
 >>> print(m[0, :])
@@ -181,10 +181,9 @@ All other tuple variations return a new sub-matrix of shape `(M, N)`, where `M` 
 |          4 |
 (2 × 1)
 >>>
->>> print(m[:, 1]) 
-|          2 |
-|          5 |
-(2 × 1)
+>>> print(m[1:, 0])
+|          4 |
+(1 × 1)
 ```
 
 ```python
@@ -203,7 +202,7 @@ All other tuple variations return a new sub-matrix of shape `(M, N)`, where `M` 
 (2 × 2)
 ```
 
-For iteration by row or column, using `rows()` and `cols()` is recommended, as they use fast-paths to skip a lot of the overhead involved in `__getitem__()`. Combining them with `enumerate()` is a common pattern:
+For iteration by row or column, using `slices()` is recommended, as it employs a fast-path to skip a lot of the overhead involved in `__getitem__()`. Combining it with `enumerate()` is a common pattern:
 
 ```python
 >>> import math
@@ -211,7 +210,7 @@ For iteration by row or column, using `rows()` and `cols()` is recommended, as t
 >>> def norm(a: Matrix[float]) -> float:
 ...     return math.sqrt(sum(a * a))
 ...
->>> for i, row in enumerate(m.rows()):
+>>> for i, row in enumerate(m.slices()):
 ...     m[i, :] = row / norm(row)
 ... 
 >>> print(m)
@@ -219,27 +218,7 @@ For iteration by row or column, using `rows()` and `cols()` is recommended, as t
 | 0.4558423… 0.5698028… 0.6837634… |
 (2 × 3)
 >>>
->>> assert all(math.isclose(norm(row), 1) for row in m.rows())
+>>> assert all(math.isclose(norm(row), 1) for row in m.slices())
 ```
 
-## Copies vs. Views
-
-During development, views were a large consideration for handling slices. [Views are returned by most indexing operations on NumPy arrays](https://numpy.org/doc/stable/user/basics.indexing.html#slicing-and-striding), and so it felt like a natural thing to implement for matrices - in fact, it *was* implemented for a time, but ultimately scrapped.
-
-Trouble with views arise when considering how indexing should work. A viewing class instance must take each incoming index, and calculate where that index would be relative to the target class instance (i.e., the instance that is being viewed). The overhead of this calculation can be significant in pure Python, especially when `__getitem__()` is expected to also deduce the type of the index (either a `slice`, `int` or `tuple`). This also impacts iteration - while you could create a fast path for `__iter__()` that doesn't rely on `__getitem__()`, you're still required to calculate the relative indices into the target instance, and there's no point in extracting a row or column if it were not going to be operated on.
-
-NumPy arrays have the benefit of being written almost entirely in C - meaning that calculating a relative index is pretty much nothing. Since this library is attempting to keep everything in Python, it's often more time-efficient to shallow copy items into a new matrix so that `list.__iter__()` can take over for C-speed iteration through the copy.
-
-In most circumstances, slices through a matrix are likely to be used in the context of a loop. The most common of which would be to obtain each row or column. This is the motive behind `rows()` and `cols()`:
-
-```python
-for i, row in enumerate(m.rows()):
-    m[i, :] = f(row)  # Some row-wise operation
-
-for j, col in enumerate(m.cols()):
-    m[:, j] = g(col)  # Some column-wise operation
-```
-
-Assuming `f()` and `g()` don't keep strong references to their inputs (preventing the rows and columns from being garbage-collected), there is only the memory cost of a single row and column by the end of this snippet (since the variables `row` and `col` are left in scope after their respective for-loops) - memory cost being the primary reason why you would want a viewing system in the first place.
-
-The above snippet shows the presumed common case, and the long-winded reason why matrices return copies as opposed to views. If memory is a concern, use [NumPy](https://numpy.org/doc/stable/index.html) (or a different language altogether - Python isn't very "compact").
+Even something like the above can be more compactly stated, however, by using some of the higher-order functions that come packaged with the `Matrix` type.
