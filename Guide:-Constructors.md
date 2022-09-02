@@ -54,16 +54,22 @@ Matrix multiplication *does* account for the empty matrix product, where the ope
 
 There are two "alternate constructors" that come packaged inside the top-level module, `matrix()` and `vector()`. These functions return a new `Matrix` using the dimensions of their iterable argument to deduce its shape.
 
-`vector()` takes a flattened iterable and produces a matrix of shape $1 \times n$, where $n$ is the length of the iterable:
+`vector()` takes a flattened iterable and produces a matrix of shape $1 \times n$ or $n \times 1$ (if by row or column-rule, respectively), where $n$ is the length of the iterable:
 
 ```python
->>> from matrixlib import vector
+>>> from matrixlib import vector, Rule
 >>>
->>> v = vector([1, 2, 3])
->>>
+>>> v = vector([1, 2, 3], by=Rule.ROW)  # Row-rule is the default
 >>> print(v)
 |          1          2          3 |
 (1 × 3)
+>>>
+>>> v = vector([1, 2, 3], by=Rule.COL)
+>>> print(v)
+|          1 |
+|          2 |
+|          3 |
+(3 × 1)
 ```
 
 `matrix()` takes a singly-nested iterable and produces a matrix of shape $m \times n$, where $m$ is the length of the shallowest iterable, and $n$ is the length of the nested iterables (`ValueError` is raised if this length is inconsistent):
@@ -93,7 +99,6 @@ The `Matrix` API encourages the creation of alternate constructors by providing 
 ```python
 @classmethod
 def new(cls: Type[Matrix], data: list[T], shape: Shape) -> Matrix[T]:
-    ...
 ```
 
 This method provides direct, unrestricted access to the `Matrix` internals. It does *not* perform shape validation, and it does *not* copy the incoming data list - it simply takes its arguments and assigns them to their corresponding attribute.
@@ -104,4 +109,4 @@ With such freedom, it's important to bear in mind the dangers - this method can 
 
 Again, these properties are not checked for in this function, as it assumes another function has validated them already (checking would be redundant).
 
-This method is used by most matrix-producing methods for faster construction time. Its usage is encouraged as long as you're aware of the dangers, since it may offer a significant performance benefit.
+This method is used by most matrix-producing methods for faster construction time. Its usage is encouraged as long as you're aware of the dangers, since it may offer a slight performance benefit.
