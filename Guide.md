@@ -32,6 +32,6 @@ This has many interesting consequences. For one, this enables all functions that
 
 Meaning, we get to "inherit" a lot of functionality from the standard library that expect element types at the shallowest depth, such as tools from `statistics`.
 
-As you'll see in the next section, any function that accepts a `Sequence[T]` will also be compatible with matrices.
+As you'll see in other sections, any function that accepts a `Sequence[T]` will also be compatible with matrices.
 
-Due to matrices' interoperability with many of the standard library tools, *a sub-module for mathematical/statistical functions does not exist, and one will likely never be created*, as the `math` and `statistics` modules cover for their absence. There, of course, may be some functions you will want to broadcast across rows or columns, for which the API supplies some convenience methods to get such tasks done.
+Due to matrices' interoperability with many of the standard library tools, a sub-module for mathematical/statistical functions does not exist, and one will likely never be created, as the `math` and `statistics` modules cover for their absence. There, of course, may be some functions you will want to broadcast across rows or columns, for which the API supplies some convenience methods to get such tasks done.
