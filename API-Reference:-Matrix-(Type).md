@@ -286,7 +286,7 @@ def map(self: Matrix[T1], func: Callable[..., Sequence[T1]], *others: Matrix[Tx]
 
 > Map `func` across the rows or columns in parallel with other matrices and/or objects, writing the results to the matrix
 >
-> Raises `ValueError` if operand matrices differ in shape.
+> Raises `ValueError` if operand matrices differ by the given dimension, or if a mapping result has a length that is not equal to the inverse dimension.
 
 ```python
 def collapse(self: Matrix[T], func: Callable[[Matrix[T]], T], *, by: Rule = Rule.ROW) -> Matrix[T]:
@@ -354,9 +354,9 @@ def stack(self: Matrix[T], other: Sequence[T], *, by: Rule = Rule.ROW) -> Matrix
 
 > Stack a sequence or other matrix along the rows or columns
 >
-> Raises `ValueError` is the opposite dimension corresponding to the given rule differs between the operand matrices.
+> If `other` is a sequence type, but not a matrix, it will be interpreted as a vector.
 >
-> If `other` is a sequence type, but not a matrix, it will be interpreted as a row or column vector.
+> Raises `ValueError` if the inverse dimension differs between the operand matrices.
 
 ```python
 def pull(self: Matrix[T], key: SupportsIndex = -1, *, by: Rule = Rule.ROW) -> Matrix[T]:
