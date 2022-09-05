@@ -1,10 +1,10 @@
-MatrixLib was built with typing support in mind from the very beginning. Usage of [mypy](https://mypy.readthedocs.io/en/stable/) (or similar) is supported and encouraged.
+This library was built with typing support in mind from the very beginning. Usage of [mypy](https://mypy.readthedocs.io/en/stable/) (or similar) is supported and encouraged.
 
 There is, unfortunately, a limitation when it comes to hinting comparison and arithmetic operator overloads at this time. Most will look something like this:
 
 ```python
-def __add__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
-    return self.copy().flat_map(operator.add, other)
+def __add__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
+    return self.flat_map(operator.add, other)
 ```
 
 The reason being that hinting two objects' interaction with an operator is not entirely doable at the moment. This can *almost* be accomplished with protocols:
@@ -79,8 +79,6 @@ reveal_type(c)  # Revealed type is "matrixlib.Matrix[Any]"
 c: Matrix[str] = a * b  # OK
 reveal_type(c)          # Revealed type is "matrixlib.Matrix[builtins.str]"
 ```
-
-If a system for properly type-hinting this kind of behavior is added to a future version of Python, then it will be swiftly adopted for use in the `Matrix` class.
 
 The matrix multiplication operator (`@`) unfortunately resorts to using `Any` types as well, since its behavior depends on both multiplication and addition, but in a very specific way. Needless to say, its behavior is also not fully capturable in type-hints at the moment.
 
