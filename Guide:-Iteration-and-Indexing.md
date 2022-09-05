@@ -1,4 +1,4 @@
-Default iteration through a matrix instance (that is, calling its `__iter__()`) will, somewhat unintuitively, give you back the elements in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order):
+Default iteration through a matrix instance (that is, calling its `__iter__()`) will give you back the elements in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order):
 
 ```python
 >>> from matrixlib import Matrix, Rule
@@ -40,9 +40,9 @@ Traditional indexing by integer is accepted and works how you would imagine:
 6
 ```
 
-Consequently, this means that calling `__len__()` will return the matrix's *size* (that is, its number of rows multiplied by its number of columns) to comply with its `Sequence[T]` type. You can access this size through a property, `size`, and specific dimensions through `nrows` and `ncols`.
+Consequently, this means that calling `__len__()` will return the matrix's *size* (that is, its number of rows multiplied by its number of columns). You can access this size through a property, `size`, and specific dimensions through `nrows` and `ncols`.
 
-Slicing is accepted as well - returning a [shallow copy](https://docs.python.org/3/library/copy.html) of the matrix as shape `(1, N)`, where `N` is the length of the slice's range. This has a neat consequence of making the empty slice a quick and easy way to retrieve a flattened copy of any matrix:
+Slicing is accepted as well - returning a [shallow copy](https://docs.python.org/3/library/copy.html) of the matrix as shape $1 \times N$, where $N$ is the length of the slice's range. This has a neat consequence of making the empty slice a quick and easy way to retrieve a flattened copy of any matrix:
 
 ```python
 >>> print(m[:])
@@ -58,7 +58,7 @@ The slicing boundaries function as you would expect in this regard:
 (1 × 3)
 ```
 
-Indexing via an integer or slice is commonly referred to as "1D indexing" in many parts of the documentation. It's the fastest way to index a matrix, as 2D indexing (coming up next) has to go through further type checks and boundary validation. Calculating a 2D index's 1D equivalent and passing that to `__getitem__()` is significantly faster than using the 2D indexing syntax:
+Indexing via an integer or slice is commonly referred to as "1D indexing" in some parts of the documentation. It's the fastest way to index a matrix, as 2D indexing (coming up next) has to go through further type checks and boundary validation. Calculating a 2D index's 1D equivalent and passing that to `__getitem__()` is significantly faster than using the 2D indexing syntax:
 
 ```python
 >>> from timeit import timeit  # Results may vary
@@ -70,7 +70,7 @@ Indexing via an integer or slice is commonly referred to as "1D indexing" in man
 1.7211231000255793
 ```
 
-Though 2D indexing is much safer, and a lot easier to look at:
+Though, 2D indexing is much safer, and a lot easier to look at:
 
 ```python
 >>> m[0 * m.ncols + 4]  # Technically out of bounds, but it'll "wrap"
@@ -163,7 +163,7 @@ More concretely stated, the first index is applied to the rows, while the second
 5
 ```
 
-All other tuple variations return a new sub-matrix of shape `(M, N)`, where `M` is the length of the first slice's range, and `N` is the length of the second slice's range - integers are treated as length 1 slices if mixed with at least one other slice.
+All other tuple variations return a new sub-matrix of shape $M \times N$, where $M$ is the length of the first slice's range, and $N$ is the length of the second slice's range - integers are treated as length 1 slices if mixed with at least one other slice.
 
 ```python
 >>> print(m[0, :])
