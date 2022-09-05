@@ -72,12 +72,12 @@ b = Matrix([
 
 ```python
 c = a * b
-reveal_type(c)  # Revealed type is "matrixlib.Matrix[Any]"
+reveal_type(c)  # Revealed type is "matrices.Matrix[Any]"
 ```
 
 ```python
 c: Matrix[str] = a * b  # OK
-reveal_type(c)          # Revealed type is "matrixlib.Matrix[builtins.str]"
+reveal_type(c)          # Revealed type is "matrices.Matrix[builtins.str]"
 ```
 
 The matrix multiplication operator (`@`) unfortunately resorts to using `Any` types as well, since its behavior depends on both multiplication and addition, but in a very specific way. Needless to say, its behavior is also not fully capturable in type-hints at the moment.
