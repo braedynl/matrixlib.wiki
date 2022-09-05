@@ -12,10 +12,8 @@ The `value` attribute of these members are usable as an index that would obtain 
 
 Typically, a method that can be interpreted for either dimension will have a keyword argument, `by`, that takes a `Rule` member - emphasizing to the reader that you're doing some matrix operation *by* row or column:
 
-(`Matrix.flip()` returns `self`, the automatic `repr()` call by the interactive session was omitted for clarity sake)
-
 ```python
->>> from matrixlib import Matrix, Rule
+>>> from matrices import Matrix, Rule
 >>>
 >>> m = Matrix([
 ...     1, 2, 3,
@@ -38,4 +36,4 @@ Typically, a method that can be interpreted for either dimension will have a key
 (3 × 3)
 ```
 
-Rules are not accepted as arguments to most methods, but its usage as terminology may appear in some error messages, even when rules are seemingly uninvolved. Members of the `Rule` enum do *not* support equality with their integer values. Meaning, a 0 or 1 cannot pass as a substitute for using `Rule.ROW` or `Rule.COL`.
+Rules are not accepted as arguments to all methods, but its usage as terminology may appear in some error messages, even when rules are seemingly uninvolved. Members of the `Rule` enum do *not* support equality with their integer values. Meaning, a 0 or 1 cannot pass as a substitute for using `Rule.ROW` or `Rule.COL`.
