@@ -1,6 +1,6 @@
 When working with matrices in general, it's fairly uncommon that the user doesn't know their shapes beforehand. With the way that the `Matrix` type is implemented, however, growing and shrinking a matrix without complete knowledge of its future shape is doable, and made to be quick.
 
-To add rows, columns, or other matrices, you can use the `stack()` method:
+To concatenate rows, columns, or other matrices, you can use the `stack()` method:
 
 ```python
 >>> from matrixlib import Matrix, Rule
@@ -101,14 +101,12 @@ Just as with stacking, pulling by row is faster than by column, but only if the 
 
 ## Parallelism to Mutable Sequences
 
-The nomenclature of these methods is knowingly inconsistent with the built-in `MutableSequence` ABC, since `MutableSequence` defines methods that pertain to a one-dimensional container. While `Matrix` uses a one-dimensional container for its element storage, it does not make sense for an appendation or removal by element to occur in general, since it can produce an irregular (or sometimes called "jagged") matrix for non-vector shapes.
+The nomenclature of these methods is deliberately inconsistent with the built-in `MutableSequence` ABC, since `MutableSequence` defines methods that pertain to a one-dimensional container. While `Matrix` acts like a one-dimensional container, it does not make sense for an insertion or removal by element to occur in general, since it can produce an irregular (or sometimes called "jagged") matrix for non-vector shapes.
 
-There is, however, a parallel relationship between the types that may help to reinforce their use-cases:
+There is, however, a parallelism between the types that may help to reinforce their use-cases:
 
 | `Matrix` Method | Analogous Method for `MutableSequence` Types |
 | :---: | :---: |
-| `stack(Sequence)` | `append()` |
-| `stack(Matrix)`   | `extend()` |
-| `pull()`          | `pop()`    |
-
-As is hopefully clear by now, growing and shrinking a matrix is fastest when done by row. I recommend being light on these kinds of operations when done by column. If a lot of stacking by column must be done, it may help to transpose the matrix first, and stack by row (bearing in mind how you'll have to "flip" dimensions correspondingly).
+| `stack(x)` where `x` is a `Matrix` (vector-like) or `Sequence` | `append()` |
+| `stack(x)` where `x` is a `Matrix` (not vector-like) | `extend()` |
+| `pull()`  | `pop()`    |
