@@ -33,3 +33,5 @@ This has many interesting consequences. For one, this enables all functions that
 Meaning, we get to "inherit" a lot of functionality from the standard library that expect element types at the shallowest depth, such as tools from `statistics`.
 
 Due to matrices' interoperability with many of the standard library tools, a sub-module for mathematical/statistical functions does not exist, and one will likely never be created, as the `math` and `statistics` modules cover for their absence. There, of course, may be some functions you will want to broadcast across rows or columns, for which the API supplies some convenience methods to get such tasks done.
+
+The following guide does not have an explicit ordering. Most pages can be read individually, while subtly nudging you to read the guide on rules (which is a brief one - probably the one to read first if you're looking for order).
