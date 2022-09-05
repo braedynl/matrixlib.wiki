@@ -1,9 +1,9 @@
 Default iteration through a matrix instance (that is, calling its `__iter__()`) will give you back the elements in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order):
 
 ```python
->>> from matrixlib import Matrix, Rule
+>>> from matrices import Matrix, Rule
 >>>
->>> m = Matrix([  # This matrix will be used throughout this section
+>>> m = Matrix([
 ...     1, 2, 3,
 ...     4, 5, 6,
 ... ], nrows=2, ncols=3)
@@ -40,7 +40,7 @@ Traditional indexing by integer is accepted and works how you would imagine:
 6
 ```
 
-Consequently, this means that calling `__len__()` will return the matrix's *size* (that is, its number of rows multiplied by its number of columns). You can access this size through a property, `size`, and specific dimensions through `nrows` and `ncols`.
+Consequently, this means that calling `__len__()` will return the matrix's *size* (its number of rows multiplied by its number of columns). You can access this size through a property, `size`, and specific dimensions through `nrows` and `ncols`.
 
 Slicing is accepted as well - returning a [shallow copy](https://docs.python.org/3/library/copy.html) of the matrix as shape $1 \times N$, where $N$ is the length of the slice's range. This has a neat consequence of making the empty slice a quick and easy way to retrieve a flattened copy of any matrix:
 
@@ -79,9 +79,9 @@ Though, 2D indexing is much safer, and a lot easier to look at:
 >>> m[0, 4]
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
-  File "C:\Home\matrixlib\matrixlib\__init__.py", line 484, in __getitem__
+  File "C:\Home\matrices-py\matrices\__init__.py", line 484, in __getitem__
     j = shape.resolve_index(colkey, by=Rule.COL)
-  File "C:\Home\matrixlib\matrixlib\__init__.py", line 218, in resolve_index
+  File "C:\Home\matrices-py\matrices\__init__.py", line 218, in resolve_index
     raise IndexError(f"there are {n} {name}s but index is {key}")
 IndexError: there are 3 columns but index is 4
 ```
@@ -120,7 +120,7 @@ Fast, iterative access to each row or column is exposed through `slices()` - it 
 (2 × 1)
 ```
 
-There is, of course, a way to achieve the same effect as the above using 2D indexing, which shares a lot of similarities with indexing a NumPy `ndarray`:
+There is, of course, a way to achieve the same effect using 2D indexing, which shares a lot of similarities with indexing a NumPy `ndarray`:
 
 ```python
 >>> for i in range(m.nrows):
@@ -149,7 +149,7 @@ There is, of course, a way to achieve the same effect as the above using 2D inde
 (2 × 1)
 ```
 
-More concretely stated, the first index is applied to the rows, while the second index is applied to the columns. A tuple of two integers `(i, j)`, for example, will return the element at row `i`, column `j`:
+More concretely stated, the first index is applied to the rows, while the second index is applied to the columns. A tuple of two integers `i, j`, for example, will return the element at row `i`, column `j`:
 
 ```python
 >>> print(m)
@@ -208,7 +208,7 @@ For iteration by row or column, using `slices()` is recommended, as it employs a
 >>> import math
 >>>
 >>> def norm(a: Matrix[float]) -> float:
-...     return math.sqrt(sum(a * a))
+...     return math.sqrt(math.fsum(a * a))
 ...
 >>> for i, row in enumerate(m.slices()):
 ...     m[i, :] = row / norm(row)
@@ -221,4 +221,4 @@ For iteration by row or column, using `slices()` is recommended, as it employs a
 >>> assert all(math.isclose(norm(row), 1) for row in m.slices())
 ```
 
-Even something like the above can be more compactly stated, however, by using some of the higher-order functions that come packaged with the `Matrix` type.
+Even something like the above can be more compactly stated, however, by using some of the mapping functions that come packaged with the `Matrix` type.
