@@ -78,12 +78,12 @@ def __str__(self: Matrix[T]) -> str:
 > Customizable string formatting (through `__format__()`) is a planned addition. For the time being, custom formatting must be done manually. The implementation for this method is subject to change.
 
 ```python
-def __lt__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
-def __le__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
-def __eq__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
-def __ne__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
-def __gt__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
-def __ge__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
+def __lt__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
+def __le__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
+def __eq__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
+def __ne__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
+def __gt__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
+def __ge__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
 ```
 
 > Return the flattened mapping of operators `<`, `<=`, `==`, `!=`, `>`, and `>=`, respectively
@@ -121,11 +121,11 @@ def __getitem__(self: Matrix[T], key: tuple[slice, slice]) -> Matrix[T]:
 
 ```python
 def __setitem__(self: Matrix[T], key: SupportsIndex, value: T) -> None:
-def __setitem__(self: Matrix[T], key: slice, value: Matrix[T] | T) -> None:
+def __setitem__(self: Matrix[T], key: slice, value: Sequence[T]) -> None:
 def __setitem__(self: Matrix[T], key: tuple[SupportsIndex, SupportsIndex], value: T) -> None:
-def __setitem__(self: Matrix[T], key: tuple[SupportsIndex, slice], value: Matrix[T] | T) -> None:
-def __setitem__(self: Matrix[T], key: tuple[slice, SupportsIndex], value: Matrix[T] | T) -> None:
-def __setitem__(self: Matrix[T], key: tuple[slice, slice], value: Matrix[T] | T) -> None:
+def __setitem__(self: Matrix[T], key: tuple[SupportsIndex, slice], value: Sequence[T]) -> None:
+def __setitem__(self: Matrix[T], key: tuple[slice, SupportsIndex], value: Sequence[T]) -> None:
+def __setitem__(self: Matrix[T], key: tuple[slice, slice], value: Sequence[T]) -> None:
 ```
 
 > Overwrite the element or sub-matrix corresponding to `key`
@@ -153,13 +153,13 @@ def __contains__(self: Matrix[T], value: Any) -> bool:
 > Return true if the matrix contains `value`, otherwise false
 
 ```python
-def __add__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
-def __sub__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
-def __mul__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
-def __truediv__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
-def __floordiv__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
-def __mod__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
-def __pow__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
+def __add__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
+def __sub__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
+def __mul__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
+def __truediv__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
+def __floordiv__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
+def __mod__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
+def __pow__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
 ```
 
 > Return the flattened mapping of binary operators `+`, `-`, `*`, `/`, `//`, `%`, and `**`, respectively
@@ -167,9 +167,9 @@ def __pow__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
 > Reversal and augmented assignment is supported for these methods.
 
 ```python
-def __and__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[bool]:
-def __xor__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[bool]:
-def __or__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[bool]:
+def __and__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[bool]:
+def __xor__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[bool]:
+def __or__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[bool]:
 ```
 
 > Return the flattened mapping of logical and, xor, and or, respectively
@@ -267,37 +267,40 @@ def slices(self: Matrix[T], *, by: Rule = Rule.ROW) -> Iterator[Matrix[T]]:
 > Return an iterator that yields shallow copies of each row or column
 
 ```python
-def flat_map(self: Matrix[T1], func: Callable[[T1], T1]) -> Matrix[T1]:
-def flat_map(self: Matrix[T1], func: Callable[[T1, T2], T1], other1: Sequence[T2] | T2) -> Matrix[T1]:
-def flat_map(self: Matrix[T1], func: Callable[[T1, T2, T3], T1], other1: Sequence[T2] | T2, other2: Sequence[T3] | T3) -> Matrix[T1]:
-def flat_map(self: Matrix[T1], func: Callable[..., T1], *others: Sequence[Tx] | Tx) -> Matrix[T1]:
+def flat_map(self: Matrix[T1], func: Callable[[T1], R]) -> Matrix[R]:
+def flat_map(self: Matrix[T1], func: Callable[[T1, T2], R], other1: Matrix[T2] | T2) -> Matrix[R]:
+def flat_map(self: Matrix[T1], func: Callable[[T1, T2, T3], R], other1: Matrix[T2] | T2, other2: Matrix[T3] | T3) -> Matrix[R]:
+def flat_map(self: Matrix[T1], func: Callable[..., R], *others: Matrix[Tx] | Tx) -> Matrix[R]:
 ```
 
-> Map `func` across the values in parallel with other sequences and/or objects, writing the results to the matrix
+> Map `func` across the values in parallel with other sequences and/or objects to produce a new matrix
 >
-> Raises `ValueError` if operand sequences differ in size.
+> Raises `ValueError` if operand matrices differ in size.
 
 ```python
-def map(self: Matrix[T1], func: Callable[[T1], Sequence[T1]], *, by: Rule = Rule.ROW) -> Matrix[T1]:
-def map(self: Matrix[T1], func: Callable[[T1, T2], Sequence[T1]], other1: Matrix[T2] | T2, *, by: Rule = Rule.ROW) -> Matrix[T1]:
-def map(self: Matrix[T1], func: Callable[[T1, T2, T3], Sequence[T1]], other1: Matrix[T2] | T2, other2: Matrix[T3] | T3, *, by: Rule = Rule.ROW) -> Matrix[T1]:
-def map(self: Matrix[T1], func: Callable[..., Sequence[T1]], *others: Matrix[Tx] | Tx, by: Rule = Rule.ROW) -> Matrix[T1]:
+def map(self: Matrix[T1], func: Callable[[T1], Sequence[R]], *, by: Rule = Rule.ROW) -> Matrix[R]:
+def map(self: Matrix[T1], func: Callable[[T1, T2], Sequence[R]], other1: Matrix[T2] | T2, *, by: Rule = Rule.ROW) -> Matrix[R]:
+def map(self: Matrix[T1], func: Callable[[T1, T2, T3], Sequence[R]], other1: Matrix[T2] | T2, other2: Matrix[T3] | T3, *, by: Rule = Rule.ROW) -> Matrix[R]:
+def map(self: Matrix[T1], func: Callable[..., Sequence[R]], *others: Matrix[Tx] | Tx, by: Rule = Rule.ROW) -> Matrix[R]:
 ```
 
-> Map `func` across the rows or columns in parallel with other matrices and/or objects, writing the results to the matrix
+> Map `func` across the rows or columns in parallel with other matrices and/or objects to produce a new matrix
 >
-> Raises `ValueError` if operand matrices differ by the given dimension, or if a mapping result has a length that is not equal to the inverse dimension.
+> Raises `ValueError` if operand matrices differ by the given dimension, or if a mapping result has a length that is not equal to the inverse dimension of the operating matrix.
 
 ```python
-def collapse(self: Matrix[T], func: Callable[[Matrix[T]], T], *, by: Rule = Rule.ROW) -> Matrix[T]:
+def collapse(self: Matrix[T1], func: Callable[[Matrix[T1]], R], *, by: Rule = Rule.ROW) -> Matrix[R]:
+def collapse(self: Matrix[T1], func: Callable[[Matrix[T1], Matrix[T2] | T2], R], other1: Matrix[T2] | T2, *, by: Rule = Rule.ROW) -> Matrix[R]:
+def collapse(self: Matrix[T1], func: Callable[[Matrix[T1], Matrix[T2] | T2, Matrix[T3] | T3], R], other1: Matrix[T2] | T2, other2: Matrix[T3] | T3, *, by: Rule = Rule.ROW) -> Matrix[R]:
+def collapse(self: Matrix[T1], func: Callable[..., R], *others: Matrix[Tx] | Tx, by: Rule = Rule.ROW) -> Matrix[R]:
 ```
 
-> Evaluate `func` over the rows or columns, collapsing it to the results
+> Map `func` across the rows or columns in parallel with other matrices and/or objects to produce a vector of the results
 >
-> Note that, for certain empty shapes, the matrix may expand if `func` returns a value for zero-length sequences.
+> Raises `ValueError` if operand matrices differ by the given dimension.
 
 ```python
-def mask(self: Matrix[T], selector: Sequence[Any], null: T) -> Matrix[T]:
+def mask(self: Matrix[T], selector: Matrix[Any], null: T) -> Matrix[T]:
 ```
 
 > Replace the elements who have a true parallel value in `selector` with `null`
