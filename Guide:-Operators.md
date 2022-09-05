@@ -1,13 +1,13 @@
-The `Matrix` class overloads all of the comparison operators, and most arithmetic operators. All supported operators of either type (except `@`) are simply wrappers of the `Matrix.flat_map()` method, with a definition that looks vaguely like:
+The `Matrix` class overloads all of the comparison operators, and most arithmetic operators. All supported operators of either type (except `@`) are simply wrappers of the `flat_map()` method, with a definition that looks vaguely like:
 
 ```python
-def __operator__(self: Matrix[Any], other: Sequence[Any] | Any) -> Matrix[Any]:
-    return self.copy().flat_map(operator, other)
+def __operator__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
+    return self.flat_map(operator, other)
 ```
 
 Where `operator()` is generally a function that just calls the operator it describes.
 
-With Python's data model, there is currently no "complete" way of type-hinting two objects' interaction with an operator. Because of this, the [`Any`](https://docs.python.org/3/library/typing.html#typing.Any) type is hinted and left up to the user to deduce it for the type checker. See the [typing guide](https://github.com/braedynl/matrixlib/wiki/Guide:-Typing) for more information.
+As of Python 3.10, there is no "complete" way of type-hinting two objects' interaction with an operator. Because of this, the [`Any`](https://docs.python.org/3/library/typing.html#typing.Any) type is hinted and left up to the user to deduce it for the type checker. See the [typing guide](https://github.com/braedynl/matrixlib/wiki/Guide:-Typing) for more information.
 
 ## Support
 
@@ -44,7 +44,7 @@ Since matrices have no clear way of determining whether each element of an opera
 
 All operators marked as being a "comparison" type will generally return a matrix of booleans. The bitwise operators, `&`, `^`, `|`, and `~` are re-interpreted as being logical AND, XOR, OR and NOT, respectively, and are guaranteed to return a matrix of booleans at all times. The standard comparison operators, `<`, `<=`, `==`, `!=`, `>` and `>=` are left up to interpretation by the contained elements, and may return other types, as specified by the [data model](https://docs.python.org/3/reference/datamodel.html#object.__lt__).
 
-You'll notice that the bitwise operators that weren't mentioned prior, `<<` and `>>`, are not supported. This is done to avoid inconsistency with the other bitwise operators. An element-wise left or right shift can be easily broadcasted via the `Matrix.flat_map()` method if needed.
+You'll notice that the bitwise operators that weren't mentioned prior, `<<` and `>>`, are not supported. This is done to avoid inconsistency with the other bitwise operators. An element-wise left or right shift can be easily broadcasted via the `flat_map()` method if needed.
 
 The two "function operators", `divmod()` and `abs()`, are not supported as to avoid confusion with their interpretation. Both are often used on elemental types (like a numeric), and as such, the ambiguity of whether these operations get broadcasted or applied against a demotion of the matrix is avoided by leaving them undefined. Like left and right shift, both can be broadcasted through an alternative method.
 
@@ -60,11 +60,11 @@ Parallelism for this method is currently unsupported, though it is in considerat
 
 ## Safety
 
-Since most operators rely on `Matrix.flat_map()`, they inherit the safety measure that is put in place by it:
+Since most operators rely on `flat_map()`, they inherit the safety measure that is put in place by it:
 
-> ...`ValueError` [is raised] if operand sequences differ in size.
+> ...`ValueError` [is raised] if operand matrices differ in size.
 
-Not shape - **size**. This is done to lessen the amount of re-shaping one would have to do to compose a mapping that is limited to equally-shaped matrices, while being a bit more restrictive than the built-in `map()` or `zip()` functions (which iterate until the shortest of their operands has been exhausted). This also allows other sequence types to participate, meaning that a matrix can operate with containers like `list` or `tuple`.
+Not shape - **size**. This is done to lessen the amount of re-shaping one would have to do to compose a mapping that is limited to equally-shaped matrices, while being a bit more restrictive than the built-in `map()` or `zip()` functions (which iterate until the shortest of their operands has been exhausted).
 
 One of the largest benefits to this leniency is compatibility between row and column vectors:
 
