@@ -57,7 +57,7 @@ There are two "alternate constructors" that come packaged inside the top-level m
 `vector()` takes a flattened iterable and produces a matrix of shape $1 \times N$ or $N \times 1$ (if by row or column-rule, respectively), where $N$ is the length of the iterable:
 
 ```python
->>> from matrixlib import vector, Rule
+>>> from matrices import vector, Rule
 >>>
 >>> v = vector([1, 2, 3], by=Rule.ROW)  # Row-rule is the default
 >>> print(v)
@@ -75,7 +75,7 @@ There are two "alternate constructors" that come packaged inside the top-level m
 `matrix()` takes a singly-nested iterable and produces a matrix of shape $M \times N$, where $M$ is the length of the shallowest iterable, and $N$ is the length of the nested iterables (`ValueError` is raised if this length is inconsistent):
 
 ```python
->>> from matrixlib import matrix
+>>> from matrices import matrix
 >>>
 >>> m = matrix([
 ...     [1, 2, 3],
