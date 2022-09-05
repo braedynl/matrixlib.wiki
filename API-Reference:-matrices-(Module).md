@@ -14,7 +14,7 @@ class Matrix(Sequence[T]):
 >
 > This class behaves like a `Sequence[T]`, but interfaces `Sequence[Sequence[T]]`-like functionality. Indexing and iteration is always done in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) unless stated otherwise.
 
-See the [`Matrix`](https://github.com/braedynl/matrixlib/wiki/API-Reference:-Matrix-(Type)) and [`Sequence`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence) documentation for more details.
+See the [`Matrix`](https://github.com/braedynl/matrices-py/wiki/API-Reference:-Matrix-(Type)) and [`Sequence`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence) documentation for more details.
 
 ```python
 class Shape:
@@ -24,7 +24,7 @@ class Shape:
 > 
 > Instances of `Shape` support integer-indexing (both reading and writing), but not slice-indexing. Negative components are never checked for during write operations.
 
-See the [`Shape`](https://github.com/braedynl/matrixlib/wiki/API-Reference:-Shape-(Type)) documentation for more details.
+See the [`Shape`](https://github.com/braedynl/matrices-py/wiki/API-Reference:-Shape-(Type)) documentation for more details.
 
 ```python
 class Rule(Enum):
@@ -33,10 +33,8 @@ class Rule(Enum):
 > The direction by which to operate within a matrix
 >
 > The value of a rule member is usable as an index that retrieves the rule's corresponding dimension from a matrix's shape (or any two-element sequence type).
->
-> Additional methods are included to aid in managing index resolution and row or column-sequencing in a one-dimensional container.
 
-See the [`Rule`](https://github.com/braedynl/matrixlib/wiki/API-Reference:-Rule-(Type)) and [`Enum`](https://docs.python.org/3/library/enum.html) documentation for more details.
+See the [`Rule`](https://github.com/braedynl/matrices-py/wiki/API-Reference:-Rule-(Type)) and [`Enum`](https://docs.python.org/3/library/enum.html) documentation for more details.
 
 ## Functions
 
