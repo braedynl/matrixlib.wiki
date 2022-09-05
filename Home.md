@@ -1,4 +1,4 @@
-# MatrixLib
+# Matrices-Py
 
 A basic set of utilities for storing and manipulating data in ≤ 2 dimensions.
 
@@ -8,10 +8,10 @@ The intent, here, is **not** to provide a substitute for [NumPy](https://numpy.o
 
 ## Getting Started
 
-MatrixLib is available through [pip](https://pip.pypa.io/en/stable/):
+This project is available through [pip](https://pip.pypa.io/en/stable/):
 
 ```
-pip install matrixlib
+pip install matrices-py
 ```
 
 ## Contributing
@@ -20,4 +20,4 @@ This project is currently maintained by [Braedyn Lettinga](https://github.com/br
 
 ## License
 
-Distributed under the MIT license. See the [LICENSE](https://github.com/braedynl/seqtools/blob/main/LICENSE) file for more details.
+Distributed under the MIT license. See the [LICENSE](https://github.com/braedynl/matrices-py/blob/main/LICENSE) file for more details.
