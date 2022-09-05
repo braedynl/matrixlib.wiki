@@ -5,7 +5,7 @@ This matrix class is implemented in a way that may be strange to those who are u
 `Matrix`, too, uses a contiguous, one-dimensional memory block, but instead commits to the idea of matrices being a one-dimensional container by default:
 
 ```python
->>> from matrixlib import Matrix
+>>> from matrices import Matrix
 >>>
 >>> m = Matrix([
 ...     1, 2, 3,
