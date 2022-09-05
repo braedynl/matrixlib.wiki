@@ -7,7 +7,7 @@ def __operator__(self: Matrix[Any], other: Matrix[Any] | Any) -> Matrix[Any]:
 
 Where `operator()` is generally a function that just calls the operator it describes.
 
-As of Python 3.10, there is no "complete" way of type-hinting two objects' interaction with an operator. Because of this, the [`Any`](https://docs.python.org/3/library/typing.html#typing.Any) type is hinted and left up to the user to deduce it for the type checker. See the [typing guide](https://github.com/braedynl/matrixlib/wiki/Guide:-Typing) for more information.
+As of Python 3.10, there is no "complete" way of type-hinting two objects' interaction with an operator. Because of this, the [`Any`](https://docs.python.org/3/library/typing.html#typing.Any) type is hinted and left up to the user to deduce it for the type checker. See the typing guide for more information.
 
 ## Support
 
@@ -116,7 +116,7 @@ The exception to this rule is, again, the `@` operator. Unlike the others, it do
 >>> c = a @ b
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
-  File "C:\Home\matrixlib\matrixlib\__init__.py", line 734, in __matmul__
+  File "C:\Home\matrices-py\matrices\__init__.py", line 734, in __matmul__
     raise ValueError("matrices must have equal inner dimensions")        
 ValueError: matrices must have equal inner dimensions
 ```
