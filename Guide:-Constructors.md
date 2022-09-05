@@ -23,7 +23,7 @@ m = [
 # Shape: 3 × 3
 ```
 
-...the user is unable to represent a matrix of shape $0 \times n$, where $n > 0$. Representing an empty matrix of $m \times 0$ is possible, however:
+...the user is unable to represent a matrix of shape $0 \times N$, where $N > 0$. Representing an empty matrix of $M \times 0$ is possible, however:
 
 ```python
 m = [
@@ -46,15 +46,15 @@ Empty matrix (0 × 3)
 Empty matrix (3 × 0)
 ```
 
-In practice, this case does not appear often. But it's a nice convenience to have for those that require this functionality.
+In practice, this case does not appear often. But, it's a nice thing to have for completeness sake.
 
-Matrix multiplication *does* account for the empty matrix product, where the operand shapes of $m \times 0$ and $0 \times n$ produce an $m \times n$ matrix. In this particular case, the matrix is filled with `None`.
+Matrix multiplication *does* account for the empty matrix product, where the operand shapes of $M \times 0$ and $0 \times N$ produce an $M \times N$ matrix. In this particular case, the matrix is filled with `None`.
 
 ## Alternate Constructors
 
-There are two "alternate constructors" that come packaged inside the top-level module, `matrix()` and `vector()`. These functions return a new `Matrix` using the dimensions of their iterable argument to deduce its shape.
+There are two "alternate constructors" that come packaged inside the top-level module, `matrix()` and `vector()`. These functions return a new `Matrix` using the dimensions of their iterable argument to deduce its shape, alike NumPy's [`array()`](https://numpy.org/doc/stable/reference/generated/numpy.array.html) function.
 
-`vector()` takes a flattened iterable and produces a matrix of shape $1 \times n$ or $n \times 1$ (if by row or column-rule, respectively), where $n$ is the length of the iterable:
+`vector()` takes a flattened iterable and produces a matrix of shape $1 \times N$ or $N \times 1$ (if by row or column-rule, respectively), where $N$ is the length of the iterable:
 
 ```python
 >>> from matrixlib import vector, Rule
@@ -72,7 +72,7 @@ There are two "alternate constructors" that come packaged inside the top-level m
 (3 × 1)
 ```
 
-`matrix()` takes a singly-nested iterable and produces a matrix of shape $m \times n$, where $m$ is the length of the shallowest iterable, and $n$ is the length of the nested iterables (`ValueError` is raised if this length is inconsistent):
+`matrix()` takes a singly-nested iterable and produces a matrix of shape $M \times N$, where $M$ is the length of the shallowest iterable, and $N$ is the length of the nested iterables (`ValueError` is raised if this length is inconsistent):
 
 ```python
 >>> from matrixlib import matrix
@@ -90,7 +90,7 @@ There are two "alternate constructors" that come packaged inside the top-level m
 (3 × 3)
 ```
 
-As explained above, this function comes with the restriction that $0 \times n$ shapes cannot be produced in general - the `Matrix` constructor would have to be used in that circumstance.
+As explained above, this function comes with the caveat that $0 \times N$ shapes cannot be produced in general - the `Matrix` constructor would have to be used in that circumstance.
 
 ### Building an Alternate Constructor
 
