@@ -14,6 +14,10 @@ This project is available through [pip](https://pip.pypa.io/en/stable/):
 pip install matrices-py
 ```
 
+Documentation can be found [here](https://github.com/braedynl/matrices-py/wiki) (under the Wiki tab).
+
+**Note that this library is in its infancy, and may see future changes that are not always backwards compatible.**
+
 ## Contributing
 
 This project is currently maintained by [Braedyn Lettinga](https://github.com/braedynl). Feel free to report bugs or make a pull request through this repository.
