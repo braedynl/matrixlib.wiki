@@ -3,7 +3,7 @@ When working with matrices in general, it's fairly uncommon that the user doesn'
 To concatenate rows, columns, or other matrices, you can use the `stack()` method:
 
 ```python
->>> from matrixlib import Matrix, Rule
+>>> from matrices import Matrix, Rule
 >>>
 >>> a = Matrix([], nrows=0, ncols=3)  # If stacking by row, you must know the number of
 >>>                                   # columns, and vice versa
