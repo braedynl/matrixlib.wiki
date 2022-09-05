@@ -2,8 +2,6 @@ The direction by which to operate within a matrix
 
 The value of a rule member is usable as an index that retrieves the rule's corresponding dimension from a matrix's shape (or any two-element sequence type).
 
-Additional methods are included to aid in managing index resolution and row or column-sequencing in a one-dimensional container.
-
 ## Members
 
 ```python
