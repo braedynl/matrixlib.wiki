@@ -8,7 +8,7 @@ class Rule(Enum):
     COL: int = 1
 ```
 
-The `value` attribute of these members are usable as an index that would obtain its corresponding dimension. In many cases, you may see internal code reference the rule's "inverse", which is simply the rule corresponding to the other dimension - equivalent to `Rule(not rule.value)`.
+The `value` attribute of these members are usable as an index that would obtain its corresponding dimension. In some cases, you may see documentation and code reference the rule's "inverse", which is simply the rule corresponding to the other dimension - equivalent to `Rule(not rule.value)`.
 
 Typically, a method that can be interpreted for either dimension will have a keyword argument, `by`, that takes a `Rule` member - emphasizing to the reader that you're doing some matrix operation *by* row or column:
 
