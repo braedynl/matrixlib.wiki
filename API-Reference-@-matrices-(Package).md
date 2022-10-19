@@ -120,7 +120,7 @@ class Rule(IntEnum): ...
 >
 > Rule members are usable as an index that retrieves the rule's corresponding dimension from a matrix's shape (or any two-element sequence type).
 
-See the [`Rule`](API-Reference-%40-Rule-(Type).md) and [`IntEnum`](https://docs.python.org/3/library/enum.html#enum.IntEnum) documentation for more details.
+See the [`Rule`](API-Reference-@-Rule-(Type)) and [`IntEnum`](https://docs.python.org/3/library/enum.html#enum.IntEnum) documentation for more details.
 
 _Changed in v0.2.0: `Rule` now derives from `IntEnum`, as opposed to `Enum`._
 
@@ -132,7 +132,7 @@ class Shape(Collection[int]): ...
 >
 > Instances of `Shape` support integer-indexing (both reading and writing), but not slice-indexing. Negative components are never checked for during write operations.
 
-See the [`Shape`](API-Reference-%40-Shape-(Type).md) documentation for more details.
+See the [`Shape`](API-Reference-@-Shape-(Type)) documentation for more details.
 
 _Changed in v0.2.0: `Shape` now derives from `collections.abc.Collection`._
 
@@ -146,7 +146,7 @@ class Matrix(Sequence[T]): ...
 >
 > This class behaves like a `Sequence[T]`, but interfaces `Sequence[Sequence[T]]`-like functionality. Indexing and iteration is always done in [row-major order](https://en.wikipedia.org/wiki/Row-_and_column-major_order) unless stated otherwise.
 
-See the [`Matrix`](API-Reference-%40-Matrix-(Type).md) and [`Sequence`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence) documentation for more details.
+See the [`Matrix`](API-Reference-@-Matrix-(Type)) and [`Sequence`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence) documentation for more details.
 
 ```python
 class ComplexMatrix(Matrix[ComplexLikeT]): ...
