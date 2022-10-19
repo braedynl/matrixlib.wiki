@@ -132,7 +132,7 @@ class Shape(Collection[int]): ...
 >
 > Instances of `Shape` support integer-indexing (both reading and writing), but not slice-indexing. Negative components are never checked for during write operations.
 
-See the [`Shape`](API-Reference-@-Shape-(Type)) documentation for more details.
+See the [`Shape`](API-Reference-@-Shape-(Type)) and [`Collection`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Collection) documentation for more details.
 
 _Changed in v0.2.0: `Shape` now derives from `collections.abc.Collection`._
 
