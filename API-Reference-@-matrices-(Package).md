@@ -175,6 +175,20 @@ _New in v0.2.0._
 ## Functions
 
 ```python
+def likewise(object: Union[MatrixLike[T], T], shape: ShapeLike) -> Iterator[T]: ...
+```
+
+> Return an iterator of `object` as if it were a matrix of `shape`
+>
+> Raises `ValueError` under the following conditions:
+> - The shape of `object` does not equal the input `shape` when `object` is a `MatrixLike`.
+> - The input `shape` has a product of 0 when `object` is not a `MatrixLike`.
+>
+> Non-`MatrixLike` objects conflict with product 0 shapes, since they are treated as being equivalent to a matrix filled solely by the object (which cannot have a size of 0).
+
+_New in v0.2.0._
+
+```python
 def logical_and(a: Any, b: Any, /) -> bool: ...
 ```
 
