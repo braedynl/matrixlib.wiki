@@ -197,13 +197,13 @@ def __invert__(self: Self) -> IntegralMatrix[bool]: ...
 _Changed in v0.2.0: Result now narrows to an `IntegralMatrix`._
 
 ```python
-def __copy__(self: Self) -> Self:
+def __copy__(self: Self) -> Self: ...
 ```
 
 > Return a shallow copy of the matrix
 
 ```python
-def __deepcopy__(self: Self, memo: Optional[dict[int, Any]] = None) -> Self:
+def __deepcopy__(self: Self, memo: Optional[dict[int, Any]] = None) -> Self: ...
 ```
 
 > Return a deep copy of the matrix
