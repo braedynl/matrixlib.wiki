@@ -6,9 +6,9 @@ To concatenate rows, columns, or other matrices, you can use the `stack()` metho
 >>> a = Matrix([], nrows=0, ncols=3)  # If stacking by row, you must know the number of
 >>>                                   # columns, and vice versa
 >>> rows = (
-...     Matrix([1, 2, 3], 1, 3),
-...     Matrix([4, 5, 6], 1, 3),
-...     Matrix([7, 8, 9], 1, 3),
+...     Matrix([1, 2, 3], nrows=1, ncols=3),
+...     Matrix([4, 5, 6], nrows=1, ncols=3),
+...     Matrix([7, 8, 9], nrows=1, ncols=3),
 ... )
 >>> for row in rows:
 ...     a.stack(row, by=Rule.ROW)  # Row-rule is the default
@@ -24,9 +24,9 @@ To concatenate rows, columns, or other matrices, you can use the `stack()` metho
 >>> b = Matrix([], nrows=3, ncols=0)
 >>>
 >>> cols = (
-...     Matrix([1, 2, 3], 3, 1),  # Note how these are 3 × 1, instead of 1 × 3
-...     Matrix([4, 5, 6], 3, 1),
-...     Matrix([7, 8, 9], 3, 1),
+...     Matrix([1, 2, 3], nrows=3, ncols=1),  # Note how these are 3 × 1, instead of 1 × 3
+...     Matrix([4, 5, 6], nrows=3, ncols=1),
+...     Matrix([7, 8, 9], nrows=3, ncols=1),
 ... )
 >>> for col in cols:
 ...     b.stack(col, by=Rule.COL)
