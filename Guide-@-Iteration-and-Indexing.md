@@ -201,13 +201,16 @@ All other tuple variations return a new sub-matrix of shape $M \times N$, where 
 For iteration by row or column, using `slices()` is recommended, as it employs a fast-path to skip a lot of the overhead involved in `__getitem__()`. Combining it with `enumerate()` is a common pattern:
 
 ```python
+>>> import math
+>>>
 >>> def norm(a: RealMatrixLike[float]) -> float:
 ...     return sum(a * a) ** 0.5
 ...
 >>> a = RealMatrix[float]([
 ...     1, 2, 3,
 ...     4, 5, 6,
-... ], nrows=2, ncols=3)
+...     7, 8, 9,
+... ], nrows=3, ncols=3)
 >>>
 >>> for i, row in enumerate(a.slices()):
 ...     a[i, :] = row / norm(row)
@@ -215,9 +218,8 @@ For iteration by row or column, using `slices()` is recommended, as it employs a
 >>> print(a)
 | 0.2672612… 0.5345224… 0.8017837… |
 | 0.4558423… 0.5698028… 0.6837634… |
-(2 × 3)
->>>
->>> import math
+| 0.5025707… 0.5743665… 0.6461623… |
+(3 × 3)
 >>>
 >>> assert all(map(lambda row: math.isclose(norm(row), 1), a.slices()))
 ```
