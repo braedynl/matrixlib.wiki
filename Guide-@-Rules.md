@@ -13,8 +13,6 @@ Due to their `int` mix-in, members are usable as an index that retrieves its cor
 Typically, a method that can be interpreted for either dimension will have a keyword argument, `by`, that takes a `Rule` member - emphasizing to the reader that you're doing some matrix operation *by* row or column:
 
 ```python
->>> from matrices import Matrix, Rule
->>>
 >>> a = Matrix([
 ...     1, 2, 3,
 ...     4, 5, 6,
