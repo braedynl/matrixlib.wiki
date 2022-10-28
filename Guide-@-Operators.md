@@ -3,7 +3,10 @@ The set of matrix classes that come packaged in this library (which we'll refer 
 Most operators internally call a specialized [mapping function](https://en.wikipedia.org/wiki/Map_(higher-order_function)) whose inner function simply calls the same operator on each element (or, pair of elements in the case of binary operators). The process is roughly equivalent to:
 
 ```python
-def __operator__(self, other):
+def __unary_operator__(self):
+    return MyMatrix(map(unary_operator, self), *self.shape)
+
+def __binary_operator__(self, other):
     if isinstance(other, MatrixLike):
         if self.shape != other.shape:
             raise ValueError
@@ -12,12 +15,12 @@ def __operator__(self, other):
         if 0 in self.shape:
             raise ValueError
         it = itertools.repeat(other)
-    return MyMatrix(map(operator, self, it), *self.shape)
+    return MyMatrix(map(binary_operator, self, it), *self.shape)
 ```
 
 In some cases, the returned matrix type (whose stand-in is the `MyMatrix` class) changes depending on how narrowly it can deduce the return type from its inner function.
 
-For an example, we'll look at one operator overload implemented by `Matrix`: the `__and__()` overload, or `&` operator. This operator, along with its other "bitwise siblings", are interpreted as being their *logical* parallel. Meaning that `a & b`, for two matrices `a` and `b`, performs an element-wise logical AND:
+For an example, we'll look at one operator overload implemented by `Matrix`: the `__and__()` overload, or `&` operator. This operator, along with its other bitwise "siblings" (`__or__()`, `__xor__()` and `__invert__()`), are interpreted as being their *logical* parallel. Meaning that `a & b`, for two matrices `a` and `b`, performs an element-wise logical AND:
 
 ```python
 >>> a = Matrix([
