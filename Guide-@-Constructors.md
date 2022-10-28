@@ -10,7 +10,7 @@ Throughout this library's documentation, you will have likely seen matrices cons
 
 This uses the `Matrix` constructor. It takes an iterable of values (a "flattened" iterable), and the number of rows and columns to interpret it as. Matrices are first and foremost a `Sequence[T]` - *not* a `Sequence[Sequence[T]]` - and this is reflected by the constructor.
 
-Why a flattened iterable, and not a nested one? Two reasons: speed and readability. Speed, because the `Matrix` class stores its data in a one-dimensional container (a `list` instance), and having the user input a one-dimensional iterable means the constructor does not have to bother with flattening it first. And readability, because the keyword arguments `nrows` and `ncols` notate how many rows and columns the matrix will have (the white-spacing helps to reinforce this as well).
+Why a flattened iterable, and not a nested one? Two reasons: speed and readability. Speed, because the `Matrix` class stores its data in a one-dimensional container (a `list` instance), and having the user input a one-dimensional iterable means the constructor does not have to bother with flattening it first. And readability, because the arguments `nrows` and `ncols` can be invoked by keyword to notate how many rows and columns the matrix will have (the white-spacing convention that we use helps to reinforce this as well).
 
 There is another, more subtle reason why this constructor is beneficial: it additionally allows for empty matrix representation. When creating a matrix-like `list`, for example...
 
@@ -79,8 +79,6 @@ There are two "alternate constructors" in the form of class methods: `Matrix.fil
 ```
 
 As explained above, this function comes with the caveat that $0 \times N$ shapes cannot be produced in general - the `Matrix` constructor would have to be used in that circumstance.
-
-### Building an Alternate Constructor
 
 The `Matrix` API encourages the creation of alternate constructors by providing a class method, `Matrix.wrap()`. The signature is as follows:
 
