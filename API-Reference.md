@@ -36,4 +36,4 @@ matrices/
       └── conjugate()
 ```
 
-(Everything is contained within the \_\_init\_\_.py module in all versions before 0.2.0)
+(Everything is contained within the \_\_init\_\_.py module in all versions prior to 0.2.0)
