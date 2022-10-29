@@ -69,7 +69,6 @@ classDiagram
     __neg__()
     __pos__()
     __abs__()
-    __complex__()
     conjugate()
   }
   class RealLike {
@@ -80,22 +79,22 @@ classDiagram
     __rfloordiv__()
     __mod__()
     __rmod__()
-    __float__()
   }
   class IntegralLike {
     <<Protocol>>
-    __int__()
     __index__()
   }
   class ComplexMatrixLike {
     <<Protocol>>
     __matmul__()
+    __complex__()
     complex()
   }
   class RealMatrixLike {
     <<Protocol>>
     __gt__()
     __ge__()
+    __float__()
     lt()
     le()
     gt()
@@ -104,6 +103,7 @@ classDiagram
   }
   class IntegralMatrixLike {
     <<Protocol>>
+    __int__()
     int()
   }
 ```
