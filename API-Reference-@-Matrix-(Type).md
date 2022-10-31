@@ -23,10 +23,14 @@ shape: Shape
 ### Specials
 
 ```python
-def __init__(self: Self, values: Iterable[T], nrows: int, ncols: int) -> None: ...
+def __init__(self: Self, values: Optional[Iterable[T]] = None, nrows: Optional[int] = None, ncols: Optional[int] = None) -> None: ...
 ```
 
 > Construct a matrix from the elements of `values`, interpreting it as shape `nrows` × `ncols`
+>
+> Arguments `nrows` and `ncols` are passed to `reshape()`. See its documentation for more details.
+
+_Changed in v0.2.0: Dimensions can now be inferred if omitted or set to `None`._
 
 ```python
 def __repr__(self: Self) -> str: ...
@@ -52,7 +56,17 @@ def __eq__(self: Self, other: Union[MatrixLike[Any], Any]) -> bool: ...
 >
 > For a matrix of each comparison result, use the `eq()` method.
 
-_Changed in v0.2.0: Operand type broadened to `MatrixLike`, as opposed to `Matrix`. Shapes must now be equivalent for binary element-wise operations to occur. Return value is now a single boolean result, as opposed to a new matrix of booleans. `__ne__()` is omitted, as the implicit definition is left to take over._
+_Changed in v0.2.0: Operand type broadened to `MatrixLike`, as opposed to `Matrix`. Shapes must now be equivalent for binary element-wise operations to occur. Return value is now a single boolean result, as opposed to a new matrix of booleans._
+
+```python
+def __ne__(self: Self, other: Union[MatrixLike[Any], Any]) -> bool: ...
+```
+
+> Return true if element-wise `a != b` is true for any element pair, otherwise false
+>
+> For a matrix of each comparison result, use the `ne()` method.
+
+_Changed in v0.2.0: Operand type broadened to `MatrixLike`, as opposed to `Matrix`. Shapes must now be equivalent for binary element-wise operations to occur. Return value is now a single boolean result, as opposed to a new matrix of booleans._
 
 ```python
 def __lt__(self: Self, other: Union[Matrix[Any], Any]) -> Matrix[Any]: ...
@@ -96,7 +110,7 @@ def __getitem__(self: Self, key: tuple[slice, slice]) -> Self: ...
 >
 > If `key` is a tuple, the first index is applied against the rows, while the second is applied against the columns.
 >
-> A tuple of two integers, `(i, j)`, will return the element at row `i`, column `j`. All other tuple variations will return a new sub-matrix of shape `(M, N)`, where `M` is the length of the first slice's range, and `N` is the length of the second slice's range - integers are treated as length 1 slices if mixed with at least one other slice.
+> A tuple of two integers, `(i, j)`, will return the element at row `i`, column `j`. All other tuple variations will return a new sub-matrix of shape `M × N`, where `M` is the length of the first slice's range, and `N` is the length of the second slice's range - integers are treated as length 1 slices if mixed with at least one other slice.
 
 ```python
 def __setitem__(self: Self, key: SupportsIndex, value: T) -> None: ...
@@ -113,7 +127,7 @@ def __setitem__(self: Self, key: tuple[slice, slice], other: Union[MatrixLike[T]
 >
 > If `key` is a tuple, the first index is applied against the rows, while the second is applied against the columns.
 >
-> A tuple of two integers, `(i, j)`, will overwrite the element at row `i`, column `j`. All other tuple variations will overwrite a sub-matrix of shape `(M, N)`, where `M` is the length of the first slice's range, and `N` is the length of the second slice's range - integers are treated as length 1 slices if mixed with at least one other slice.
+> A tuple of two integers, `(i, j)`, will overwrite the element at row `i`, column `j`. All other tuple variations will overwrite a sub-matrix of shape `M × N`, where `M` is the length of the first slice's range, and `N` is the length of the second slice's range - integers are treated as length 1 slices if mixed with at least one other slice.
 
 _Changed in v0.2.0: Operand type narrowed to `MatrixLike`, as opposed to `Sequence`, for slice assignment._
 
@@ -314,12 +328,18 @@ def ne(self: Self, other: Union[MatrixLike[Any], Any]) -> IntegralMatrix[bool]: 
 _New in v0.2.0._
 
 ```python
-def reshape(self: Self, nrows: int, ncols: int) -> Self: ...
+def reshape(self: Self, nrows: Optional[int] = None, ncols: Optional[int] = None) -> Self: ...
 ```
 
 > Re-interpret the matrix's shape
 >
-> Raises `ValueError` if any of the given dimensions are negative, or if their product does not equal the matrix's current size.
+> If a single dimension is `None`, its value will be inferred from the other, non-`None` dimension by dividing through the matrix's size. If the non-`None` dimension is 0, the inferred dimension will also be 0.
+>
+> If both dimensions are `None`, the matrix will be re-shaped to a `1 × N` row vector, where `N` is the size of the matrix.
+>
+> Raises `ValueError` if the matrix's size cannot be matched by the given dimensions, or if any of the given dimensions are negative.
+
+_Changed in v0.2.0: Dimensions can now be inferred if omitted or set to `None`._
 
 ```python
 def slices(self: Self, *, by: Rule = Rule.ROW) -> Iterator[Self]: ...
