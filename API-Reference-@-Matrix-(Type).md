@@ -30,7 +30,7 @@ def __init__(self: Self, values: Optional[Iterable[T]] = None, nrows: Optional[i
 >
 > Arguments `nrows` and `ncols` are passed to `reshape()`. See its documentation for more details.
 
-_Changed in v0.2.0: Dimensions can now be inferred if omitted or set to `None`._
+_New in v0.2.0: Dimensions can now be inferred if omitted or set to `None`._
 
 ```python
 def __repr__(self: Self) -> str: ...
@@ -339,7 +339,7 @@ def reshape(self: Self, nrows: Optional[int] = None, ncols: Optional[int] = None
 >
 > Raises `ValueError` if the matrix's size cannot be matched by the given dimensions, or if any of the given dimensions are negative.
 
-_Changed in v0.2.0: Dimensions can now be inferred if omitted or set to `None`._
+_New in v0.2.0: Dimensions can now be inferred if omitted or set to `None`._
 
 ```python
 def slices(self: Self, *, by: Rule = Rule.ROW) -> Iterator[Self]: ...
