@@ -1,3 +1,9 @@
+## The documentation talks about vectors a lot, but where are the vectors?
+
+This library and its documentation thinks of vectors as simply being a special kind of matrix. A "row vector" is a matrix of shape $1 \times N$ , and a "column vector" is a matrix of shape $M \times 1$ .
+
+You'll find that the shape, $1 \times N$ , is a commonly used fallback or requirement for some methods due to the internal [row-major ordering](https://en.wikipedia.org/wiki/Row-_and_column-major_order) of elements in the `Matrix` type. If this had been column-major order, then you'd see shapes of $M \times 1$ used a lot, instead.
+
 ## Why does `Matrix` return copies rather than views in `__getitem__()`?
 
 Views were a large consideration during development - in fact, it *was* actually what `Matrix` returned for a time, but the idea was ultimately scrapped.
