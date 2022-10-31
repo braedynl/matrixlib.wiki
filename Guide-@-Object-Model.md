@@ -87,14 +87,12 @@ classDiagram
   class ComplexMatrixLike {
     <<Protocol>>
     __matmul__()
-    __complex__()
     complex()
   }
   class RealMatrixLike {
     <<Protocol>>
     __gt__()
     __ge__()
-    __float__()
     lt()
     le()
     gt()
@@ -103,7 +101,6 @@ classDiagram
   }
   class IntegralMatrixLike {
     <<Protocol>>
-    __int__()
     int()
   }
 ```
