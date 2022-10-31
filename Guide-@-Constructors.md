@@ -48,6 +48,28 @@ Empty matrix (3 × 0)
 
 In practice, this case does not appear often. But, it's a nice thing to have for completeness sake.
 
+New in version 0.2.0 is dimension inference. When both dimensions are omitted, the default constructor will interpret the iterable as a row vector:
+
+```python
+>>> a = Matrix([1, 2, 3])
+>>> print(a)
+|          1          2          3 |
+(1 × 3)
+```
+
+When one dimension is given, and the other omitted (or set to `None`), the omitted dimension will be inferred through dividing the matrix's current size by the given dimension:
+
+```python
+>>> a = Matrix(range(6), nrows=1)  # 1 × 6 inferred
+>>> a = Matrix(range(6), nrows=2)  # 2 × 3 inferred
+>>> a = Matrix(range(6), nrows=3)  # 3 × 2 inferred
+>>> a = Matrix(range(6), nrows=4)  # Error!
+>>> a = Matrix(range(6), nrows=5)  # Error!
+>>> a = Matrix(range(6), nrows=6)  # 6 × 1 inferred
+```
+
+It's generally recommended to make dimensions explicit by invoking both arguments, however.
+
 ## Alternate Constructors
 
 There are two "alternate constructors" in the form of class methods: `Matrix.fill()` and `Matrix.infer()`.
