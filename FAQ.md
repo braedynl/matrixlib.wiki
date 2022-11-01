@@ -4,6 +4,78 @@ This library and its documentation thinks of vectors as simply being a special k
 
 You'll find that the shape, $1 \times N$ , is a commonly used fallback or requirement for some methods due to the internal [row-major ordering](https://en.wikipedia.org/wiki/Row-_and_column-major_order) of elements in the `Matrix` type. If this had been column-major order, then you'd see shapes of $M \times 1$ used a lot, instead.
 
+## How do you make a vector?
+
+The `Matrix` constructor will interpret its iterable as a row vector when `nrows` and `ncols` are unspecified or `None`:
+
+```python
+>>> a = Matrix([1, 2, 3])
+>>> print(a)
+|          1          2          3 |
+(1 × 3)
+```
+
+If the iterable is also unspecified or `None`, it still creates a row vector - one whose `ncols` dimension is 0:
+
+```python
+>>> a = Matrix()
+>>> print(a)
+Empty matrix (1 × 0)
+```
+
+There are a variety of ways to create a column vector. The method that I generally prefer is to combine the default constructor with the `transpose()` method:
+
+```python
+>>> b = Matrix([1, 2, 3]).transpose()
+>>> print(b)
+|          1 |
+|          2 |
+|          3 |
+(3 × 1)
+```
+
+Under the hood, this transposition is performed in $O(1)$ time, since row and column vectors have an identical representation in memory (they only differ by shape).
+
+The constructor can also be used to make a column vector through dimension inference, or by explicitly specifying all dimensions:
+
+```python
+>>> b = Matrix([1, 2, 3], ncols=1)  # nrows is inferred to be 3
+>>> print(b)
+|          1 |
+|          2 |
+|          3 |
+(3 × 1)
+>>>
+>>> b = Matrix([1, 2, 3], nrows=3, ncols=1)  # Equivalent
+>>> print(b)
+|          1 |
+|          2 |
+|          3 |
+(3 × 1)
+```
+
+Note that omitting constructor arguments is a feature exclusive to versions 0.2.0 or later.
+
+The `Matrix.infer()` class method (or, the `matrix()` function in versions prior to 0.2.0) can also be used for NumPy-like construction syntax, though using the default constructor is faster and arguably clearer:
+
+```python
+>>> a = Matrix.infer([[1, 2, 3]])
+>>> print(a)
+|          1          2          3 |
+(1 × 3)
+>>>
+>>> b = Matrix.infer([
+...     [1], 
+...     [2],
+...     [3],
+... ])
+>>> print(b)
+|          1 |
+|          2 |
+|          3 |
+(3 × 1)
+```
+
 ## Why does `Matrix` return copies rather than views in `__getitem__()`?
 
 Views were a large consideration during development - in fact, it *was* actually what `Matrix` returned for a time, but the idea was ultimately scrapped.
@@ -29,8 +101,8 @@ Many of the mixins from `MutableSequence` don't make much sense in a strict, non
 
 Anyhow, it was an initial design consideration for the API, but it ultimately introduces too much complexity for functionality that I don't think many will use.
 
-## What about arrays of higher dimensionality? (e.g., Tensors?)
+## How can I make a sequence of higher dimensionality (e.g., a tensor)?
 
-If you require higher-dimensional shapes, then [NumPy](https://numpy.org/) is almost certainly going to be what you'll want to use. `Matrix` is strictly one/two-dimensional so that it doesn't need to handle the extra overhead associated with variable dimensionality.
+Higher-dimensional shapes can be "simulated" by creating a matrix that contains other matrices, however, this is not well supported.
 
-Higher-dimensional shapes can be "simulated" by creating a matrix that contains other matrices, though you'll find that using the API becomes (knowingly) difficult, since there are methods that use the presence of a matrix type as a delimiter for certain behaviors.
+If you require higher-dimensional shapes, then [NumPy](https://numpy.org/) should be your choice of tooling. `Matrix` is strictly one/two-dimensional so that it doesn't need to handle the extra overhead associated with variable dimensionality.
