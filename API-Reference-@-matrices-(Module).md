@@ -1,4 +1,4 @@
-A basic set of utilities for storing and manipulating data in ≤ 2 dimensions.
+Dynamic, vectorized sequence types in ≤ 2 dimensions.
 
 Contains the `Matrix` definition, along with its related utilities and variants.
 
@@ -130,7 +130,9 @@ class Shape(Collection[int]): ...
 
 > A mutable collection type for storing matrix dimensions
 >
-> Instances of `Shape` support integer-indexing (both reading and writing), but not slice-indexing. Negative components are never checked for during write operations.
+> Instances of `Shape` support integer - but not slice - indexing. Negative values are accepted by writing operations, and is left up to the matrix implementation to consider.
+>
+> Shapes should not be written-to when exposed by a matrix object, unless stated otherwise by the matrix class' documentation.
 
 See the [`Shape`](API-Reference-@-Shape-(Type)) and [`Collection`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Collection) documentation for more details.
 
@@ -234,7 +236,7 @@ def vector(values: Iterable[T], *, by: Rule = Rule.ROW) -> Matrix[T]: ...
 
 > Construct a row or column vector from an iterable, using its length to deduce its dimensions
 
-_Removed in v0.2.0: Use a matrix constructor and set one of the two dimensions to 1._
+_Removed in v0.2.0: Use the default constructor._
 
 ```python
 def matrix(values: Iterable[Iterable[T]]) -> Matrix[T]: ...
