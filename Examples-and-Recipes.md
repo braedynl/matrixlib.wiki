@@ -224,10 +224,10 @@ def lu_solve(res: LUFactorizationResult, b: RealMatrixLike) -> RealMatrix:
     lu, p = res
 
     n = lu.ncols
-    h = Shape(n, 1)
+    u = Shape(n, 1)
 
-    if b.shape != h:
-        raise ValueError(f"matrix b must have shape {h}")
+    if b.shape != u:
+        raise ValueError(f"matrix b must have shape {u}")
 
     data = [b[i] for i in p]
 
@@ -240,7 +240,7 @@ def lu_solve(res: LUFactorizationResult, b: RealMatrixLike) -> RealMatrix:
             data[i] -= lu[i, k] * data[k]
         data[i] /= lu[i, i]
 
-    return RealMatrix.wrap(data, h)  # Avoids redundant validation
+    return RealMatrix.wrap(data, u)  # Avoids redundant validation
 
 
 # This algorithm is too numerically unstable for the matrix multiplication to
