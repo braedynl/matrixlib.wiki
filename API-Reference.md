@@ -37,5 +37,3 @@ matrices/
       ├── logical_not()
       └── conjugate()
 ```
-
-(Everything is contained within the \_\_init\_\_.py module in all versions prior to 0.2.0)
