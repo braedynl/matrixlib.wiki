@@ -10,15 +10,11 @@ ROW: Literal[Rule.ROW]
 
 > Same as `Rule.ROW`
 
-_New in v0.2.0._
-
 ```python
 COL: Literal[Rule.COL]
 ```
 
 > Same as `Rule.COL`
-
-_New in v0.2.0._
 
 ## Classes
 
@@ -33,8 +29,6 @@ class ComplexLike(Protocol): ...
 >
 > Acts as the root of the numeric-like protocol tower.
 
-_New in v0.2.0._
-
 ```python
 @runtime_checkable
 class RealLike(ComplexLike, Protocol): ...
@@ -43,8 +37,6 @@ class RealLike(ComplexLike, Protocol): ...
 > Protocol of operations defined for real-like objects
 >
 > Derives from `ComplexLike`.
-
-_New in v0.2.0._
 
 ```python
 @runtime_checkable
@@ -55,8 +47,6 @@ class IntegralLike(RealLike, Protocol): ...
 >
 > Derives from `RealLike`.
 
-_New in v0.2.0._
-
 ```python
 @runtime_checkable
 class ShapeLike(Protocol): ...
@@ -66,16 +56,12 @@ class ShapeLike(Protocol): ...
 >
 > Note that this protocol can match with matrix types through `isinstance()`, though such a match is considered invalid.
 
-_New in v0.2.0._
-
 ```python
 @runtime_checkable
 class MatrixLike(Protocol[T_co]): ...
 ```
 
 > Protocol of operations defined for matrix-like objects
-
-_New in v0.2.0._
 
 ```python
 @runtime_checkable
@@ -86,8 +72,6 @@ class ComplexMatrixLike(MatrixLike[ComplexLikeT_co], Protocol[ComplexLikeT_co]):
 >
 > Derives from `MatrixLike`.
 
-_New in v0.2.0._
-
 ```python
 @runtime_checkable
 class RealMatrixLike(ComplexMatrixLike[RealLikeT_co], Protocol[RealLikeT_co]): ...
@@ -97,8 +81,6 @@ class RealMatrixLike(ComplexMatrixLike[RealLikeT_co], Protocol[RealLikeT_co]): .
 >
 > Derives from `ComplexMatrixLike`.
 
-_New in v0.2.0._
-
 ```python
 @runtime_checkable
 class IntegralMatrixLike(RealMatrixLike[IntegralLikeT_co], Protocol[IntegralLikeT_co]): ...
@@ -107,8 +89,6 @@ class IntegralMatrixLike(RealMatrixLike[IntegralLikeT_co], Protocol[IntegralLike
 > Protocol of operations defined for matrix-like objects that contain integral-like values
 >
 > Derives from `RealMatrixLike`.
-
-_New in v0.2.0._
 
 ### Concrete
 
@@ -122,8 +102,6 @@ class Rule(IntEnum): ...
 
 See the [`Rule`](API-Reference-@-Rule-(Type)) and [`IntEnum`](https://docs.python.org/3/library/enum.html#enum.IntEnum) documentation for more details.
 
-_Changed in v0.2.0: `Rule` now derives from `IntEnum`, as opposed to `Enum`._
-
 ```python
 class Shape(Collection[int]): ...
 ```
@@ -135,8 +113,6 @@ class Shape(Collection[int]): ...
 > Shapes should not be written-to when exposed by a matrix object, unless stated otherwise by the matrix class' documentation.
 
 See the [`Shape`](API-Reference-@-Shape-(Type)) and [`Collection`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Collection) documentation for more details.
-
-_Changed in v0.2.0: `Shape` now derives from `collections.abc.Collection`._
 
 ```python
 class Matrix(Sequence[T]): ...
@@ -156,15 +132,11 @@ class ComplexMatrix(Matrix[ComplexLikeT]): ...
 
 > Subclass of `Matrix` that adds operations for complex-like objects
 
-_New in v0.2.0._
-
 ```python
 class RealMatrix(Matrix[RealLikeT]): ...
 ```
 
 > Subclass of `Matrix` that adds operations for real-like objects
-
-_New in v0.2.0._
 
 ```python
 class IntegralMatrix(Matrix[IntegralLikeT]): ...
@@ -172,23 +144,29 @@ class IntegralMatrix(Matrix[IntegralLikeT]): ...
 
 > Subclass of `Matrix` that adds operations for integral-like objects
 
-_New in v0.2.0._
-
 ## Functions
 
 ```python
-def likewise(object: Union[MatrixLike[T], T], shape: ShapeLike) -> Iterator[T]: ...
+def only(x: SupportsLenAndGetItem[T]) -> T: ...
 ```
 
-> Return an iterator of `object` as if it were a matrix of `shape`
+> Return the only contained object of a length 1 collection
+>
+> Raises `ValueError` if the collection does not have length 1.
+
+_New in v0.2.3._
+
+```python
+def likewise(x: MatrixLike[T] | T, shape: ShapeLike) -> Iterator[T]: ...
+```
+
+> Return an iterator of `x` as if it were a matrix of `shape`
 >
 > Raises `ValueError` under the following conditions:
-> - The shape of `object` does not equal the input `shape` when `object` is a `MatrixLike`.
-> - The input `shape` has a product of 0 when `object` is not a `MatrixLike`.
+> - The shape of `x` does not equal the input `shape` when `x` is a `MatrixLike`.
+> - The input `shape` has a product of 0 when `x` is not a `MatrixLike`.
 >
 > Non-`MatrixLike` objects conflict with product 0 shapes, since they are treated as being equivalent to a matrix filled solely by the object (which cannot have a size of 0).
-
-_New in v0.2.0._
 
 ```python
 def logical_and(a: Any, b: Any, /) -> bool: ...
@@ -196,15 +174,11 @@ def logical_and(a: Any, b: Any, /) -> bool: ...
 
 > Return the logical AND of `a` and `b`
 
-_New in v0.2.0._
-
 ```python
 def logical_or(a: Any, b: Any, /) -> bool: ...
 ```
 
 > Return the logical OR of `a` and `b`
-
-_New in v0.2.0._
 
 ```python
 def logical_xor(a: Any, b: Any, /) -> bool: ...
@@ -212,38 +186,14 @@ def logical_xor(a: Any, b: Any, /) -> bool: ...
 
 > Return the logical XOR of `a` and `b`
 
-_New in v0.2.0._
-
 ```python
 def logical_not(a: Any, /) -> bool: ...
 ```
 
 > Return the logical NOT of `a`
 
-_New in v0.2.0._
-
 ```python
 def conjugate(x: SupportsConjugate[T], /) -> T: ...
 ```
 
 > Return the object's conjugate
-
-_New in v0.2.0._
-
-```python
-def vector(values: Iterable[T], *, by: Rule = Rule.ROW) -> Matrix[T]: ...
-```
-
-> Construct a row or column vector from an iterable, using its length to deduce its dimensions
-
-_Removed in v0.2.0: Use the default constructor._
-
-```python
-def matrix(values: Iterable[Iterable[T]]) -> Matrix[T]: ...
-```
-
-> Construct a matrix from a singly-nested iterable, using the shallowest iterable's length to deduce the number of rows, and the nested iterables' length to deduce the number of columns
->
-> Raises `ValueError` if the length of the nested iterables is inconsistent (i.e., a representation of an irregular matrix).
-
-_Removed in v0.2.0: Use `Matrix.infer()`._
