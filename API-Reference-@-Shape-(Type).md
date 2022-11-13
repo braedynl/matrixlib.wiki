@@ -96,7 +96,7 @@ def nrows(self: Self) -> int: ...
 
 > The first dimension of the shape
 >
-> This property's setter should be used by matrix implementations.
+> This property's setter should only be used by matrix implementations.
 
 ```python
 @property
@@ -105,7 +105,7 @@ def ncols(self: Self) -> int: ...
 
 > The second dimension of the shape
 >
-> This property's setter should be used by matrix implementations.
+> This property's setter should only be used by matrix implementations.
 
 ### Normals
 
