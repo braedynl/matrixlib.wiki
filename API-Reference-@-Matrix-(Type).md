@@ -23,14 +23,12 @@ shape: Shape
 ### Specials
 
 ```python
-def __init__(self: Self, values: Optional[Iterable[T]] = None, nrows: Optional[int] = None, ncols: Optional[int] = None) -> None: ...
+def __init__(self: Self, data: Optional[Iterable[T]] = None, nrows: Optional[int] = None, ncols: Optional[int] = None) -> None: ...
 ```
 
-> Construct a matrix from the elements of `values`, interpreting it as shape `nrows` × `ncols`
+> Construct a matrix from the elements of `data`, interpreting it as shape `nrows` × `ncols`
 >
 > Arguments `nrows` and `ncols` are passed to `reshape()`. See its documentation for more details.
-
-_New in v0.2.0: Dimensions can now be inferred if omitted or set to `None`._
 
 ```python
 def __repr__(self: Self) -> str: ...
@@ -44,50 +42,35 @@ def __str__(self: Self) -> str: ...
 
 > Return a string representation of the matrix
 >
-> Elements of the matrix are organized into right-justified fields of width 10. If an element's string representation goes beyond this width, it will be truncated to 9 characters, using `…` as a suffix. A single space is used to delineate elements.
->
-> Customizable string formatting (through `__format__()`) is a planned addition. For the time being, custom formatting must be done manually. The implementation for this method is subject to change.
+> Returns `self.__format__()` with the default specification.
 
 ```python
-def __eq__(self: Self, other: Union[MatrixLike[Any], Any]) -> bool: ...
+def __format__(self: Self, format_spec: str = "") -> str: ...
+```
+
+> Return a formatted string representation of the matrix
+>
+> The specification takes three comma-separated integers that corresponds to the maximum amount of row, column, and character space. All fields default to 8. If a row or column space is less than or equal to 0, all rows and columns are written to the string. If the character space is less than or equal to 0, it will fallback to the default of 8.
+>
+> If a row, column, or string cannot fit within the given space, the last row, column, or character is replaced with an ellipsis (the horizontal ellipsis character, `…` U+2026).
+
+_New in v0.2.3._
+
+```python
+def __eq__(self: Self, other: MatrixLike[Any] | Any) -> bool: ...
 ```
 
 > Return true if element-wise `a == b` is true for all element pairs, otherwise false
 >
 > For a matrix of each comparison result, use the `eq()` method.
 
-_Changed in v0.2.0: Operand type broadened to `MatrixLike`, as opposed to `Matrix`. Shapes must now be equivalent for binary element-wise operations to occur. Return value is now a single boolean result, as opposed to a new matrix of booleans._
-
 ```python
-def __ne__(self: Self, other: Union[MatrixLike[Any], Any]) -> bool: ...
+def __ne__(self: Self, other: MatrixLike[Any] | Any) -> bool: ...
 ```
 
 > Return true if element-wise `a != b` is true for any element pair, otherwise false
 >
 > For a matrix of each comparison result, use the `ne()` method.
-
-_Changed in v0.2.0: Operand type broadened to `MatrixLike`, as opposed to `Matrix`. Shapes must now be equivalent for binary element-wise operations to occur. Return value is now a single boolean result, as opposed to a new matrix of booleans._
-
-```python
-def __lt__(self: Self, other: Union[Matrix[Any], Any]) -> Matrix[Any]: ...
-def __le__(self: Self, other: Union[Matrix[Any], Any]) -> Matrix[Any]: ...
-def __gt__(self: Self, other: Union[Matrix[Any], Any]) -> Matrix[Any]: ...
-def __ge__(self: Self, other: Union[Matrix[Any], Any]) -> Matrix[Any]: ...
-```
-
-> Return element-wise `a < b`, `a <= b`, `a > b`, and `a >= b`, respectively.
->
-> These methods will generally return a matrix of booleans, but as specified by the [data model](https://docs.python.org/3/reference/datamodel.html#object.__lt__), element types are allowed to return anything.
-
-_Removed in v0.2.0: Use `RealMatrix` (or any subclass of it), or derive from `Matrix` to add these operations._
-
-```python
-def __call__(self: Matrix[Callable], *args: Any, **kwargs: Any) -> Matrix[Any]: ...
-```
-
-> Return a new matrix of the results from calling each element with the given arguments
-
-_Removed in v0.2.0._
 
 ```python
 def __len__(self: Self) -> int: ...
@@ -114,11 +97,11 @@ def __getitem__(self: Self, key: tuple[slice, slice]) -> Self: ...
 
 ```python
 def __setitem__(self: Self, key: SupportsIndex, value: T) -> None: ...
-def __setitem__(self: Self, key: slice, other: Union[MatrixLike[T], T]) -> None: ...
+def __setitem__(self: Self, key: slice, other: MatrixLike[T] | T) -> None: ...
 def __setitem__(self: Self, key: tuple[SupportsIndex, SupportsIndex], value: T) -> None: ...
-def __setitem__(self: Self, key: tuple[SupportsIndex, slice], other: Union[MatrixLike[T], T]) -> None: ...
-def __setitem__(self: Self, key: tuple[slice, SupportsIndex], other: Union[MatrixLike[T], T]) -> None: ...
-def __setitem__(self: Self, key: tuple[slice, slice], other: Union[MatrixLike[T], T]) -> None: ...
+def __setitem__(self: Self, key: tuple[SupportsIndex, slice], other: MatrixLike[T] | T) -> None: ...
+def __setitem__(self: Self, key: tuple[slice, SupportsIndex], other: MatrixLike[T] | T) -> None: ...
+def __setitem__(self: Self, key: tuple[slice, slice], other: MatrixLike[T] | T) -> None: ...
 ```
 
 > Overwrite the element or sub-matrix corresponding to `key`
@@ -128,10 +111,6 @@ def __setitem__(self: Self, key: tuple[slice, slice], other: Union[MatrixLike[T]
 > If `key` is a tuple, the first index is applied against the rows, while the second is applied against the columns.
 >
 > A tuple of two integers, `(i, j)`, will overwrite the element at row `i`, column `j`. All other tuple variations will overwrite a sub-matrix of shape `M × N`, where `M` is the length of the first slice's range, and `N` is the length of the second slice's range - integers are treated as length 1 slices if mixed with at least one other slice.
-
-_Changed in v0.2.0: Operand type narrowed to `MatrixLike`, as opposed to `Sequence`, for slice assignment._
-
-_New in v0.2.0: Slice assignment now supports a type `T` argument, in which the object of type `T` is treated as a matrix comprised solely of the object, filling the selected portion of the matrix._
 
 ```python
 def __iter__(self: Self) -> Iterator[T]: ...
@@ -152,63 +131,20 @@ def __contains__(self: Self, value: Any) -> bool: ...
 > Return true if the matrix contains `value`, otherwise false
 
 ```python
-def __add__(self: Self, other: Union[Matrix[Any], Any]) -> Matrix[Any]: ...
-def __sub__(self: Self, other: Union[Matrix[Any], Any]) -> Matrix[Any]: ...
-def __mul__(self: Self, other: Union[Matrix[Any], Any]) -> Matrix[Any]: ...
-def __truediv__(self: Self, other: Union[Matrix[Any], Any]) -> Matrix[Any]: ...
-def __floordiv__(self: Self, other: Union[Matrix[Any], Any]) -> Matrix[Any]: ...
-def __mod__(self: Self, other: Union[Matrix[Any], Any]) -> Matrix[Any]: ...
-def __pow__(self: Self, other: Union[Matrix[Any], Any]) -> Matrix[Any]: ...
-```
-
-> Return element-wise `a + b`, `a - b`, `a * b`, `a / b`, `a // b`, `a % b`, and `a ** b`, respectively.
->
-> Reversal and augmented assignment is supported for these methods.
-
-_Removed in v0.2.0: Use `ComplexMatrix` (or any subclass of it), or derive from `Matrix` to add these operations._
-
-```python
-def __and__(self: Self, other: Union[MatrixLike[Any], Any]) -> IntegralMatrix[bool]: ...
-def __or__(self: Self, other: Union[MatrixLike[Any], Any]) -> IntegralMatrix[bool]: ...
-def __xor__(self: Self, other: Union[MatrixLike[Any], Any]) -> IntegralMatrix[bool]: ...
+def __and__(self: Self, other: MatrixLike[Any] | Any) -> IntegralMatrix[bool]: ...
+def __or__(self: Self, other: MatrixLike[Any] | Any) -> IntegralMatrix[bool]: ...
+def __xor__(self: Self, other: MatrixLike[Any] | Any) -> IntegralMatrix[bool]: ...
 ```
 
 > Return element-wise `logical_and(a, b)`, `logical_or(a, b)`, and `logical_xor(a, b)`, respectively.
 >
 > Reversal and augmented assignment is supported for these methods.
 
-_Changed in v0.2.0: Operand type broadened to `MatrixLike`, as opposed to `Matrix`. Shapes must now be equivalent for binary element-wise operations to occur. Result now narrows to an `IntegralMatrix`._
-
-```python
-def __matmul__(self: Self, other: Matrix[Any]) -> Matrix[Any]: ...
-```
-
-> Return the matrix product
->
-> Reversal and augmented assignment is supported for this method. Note that, during augmented assignment, the left-hand side matrix's shape may be altered.
->
-> In general, elements must behave "numerically" in their implementation of `__add__()` and `__mul__()` for a valid matrix product. This method attempts to generalize by using a [left fold](https://docs.python.org/3/library/functools.html#functools.reduce) summation.
->
-> If the operand matrices of are of empty shapes `(M, 0)` and `(0, N)`, respectively, the product will be an `(M, N)` matrix filled with `None`.
-
-_Removed in v0.2.0: Use `ComplexMatrix` (or any subclass of it), or derive from `Matrix` to add this operation._
-
-```python
-def __neg__(self: Self) -> Matrix[Any]: ...
-def __pos__(self: Self) -> Matrix[Any]: ...
-```
-
-> Return element-wise `-a` and `+a`, respectively
-
-_Removed in v0.2.0: Use `ComplexMatrix` (or any subclass of it), or derive from `Matrix` to add these operations._
-
 ```python
 def __invert__(self: Self) -> IntegralMatrix[bool]: ...
 ```
 
 > Return element-wise `logical_not(a)`
-
-_Changed in v0.2.0: Result now narrows to an `IntegralMatrix`._
 
 ```python
 def __copy__(self: Self) -> Self: ...
@@ -237,8 +173,6 @@ def wrap(cls: type[Self], data: list[T], shape: Shape) -> Self: ...
 > - `data` must be a flattened `list`. That is, the elements of the matrix must be on the shallowest depth. A nested list would imply a matrix that contains `list` instances.
 > - `shape` must be a `Shape`, where the product of its values must equal `len(data)`.
 
-_Changed in v0.2.0: Renamed from `Matrix.new()`._
-
 ```python
 @classmethod
 def fill(cls: type[Self], value: T, nrows: int, ncols: int) -> Self: ...
@@ -248,23 +182,12 @@ def fill(cls: type[Self], value: T, nrows: int, ncols: int) -> Self: ...
 
 ```python
 @classmethod
-def fill_like(cls: type[Self], value: T, other: MatrixLike[Any]) -> Self: ...
-```
-
-> Construct a matrix of equal shape to `other`, comprised solely of `value`
-
-_Removed in v0.2.0: Use `Matrix.fill(value, *matrix.shape)`._
-
-```python
-@classmethod
 def infer(cls: type[Self], other: Iterable[Iterable[T]]) -> Self: ...
 ```
 
 > Construct a matrix from a singly-nested iterable, using the shallowest iterable's length to deduce the number of rows, and the nested iterables' lengths to deduce the number of columns
 >
 > Raises `ValueError` if the length of the nested iterables is inconsistent (i.e., a representation of an irregular matrix).
-
-_New in v0.2.0._
 
 ### Properties
 
@@ -312,20 +235,16 @@ def reverse(self: Self) -> Self: ...
 > Reverse the matrix's elements in place
 
 ```python
-def eq(self: Self, other: Union[MatrixLike[Any], Any]) -> IntegralMatrix[bool]: ...
+def eq(self: Self, other: MatrixLike[Any] | Any) -> IntegralMatrix[bool]: ...
 ```
 
 > Return element-wise `a == b`
 
-_New in v0.2.0._
-
 ```python
-def ne(self: Self, other: Union[MatrixLike[Any], Any]) -> IntegralMatrix[bool]: ...
+def ne(self: Self, other: MatrixLike[Any] | Any) -> IntegralMatrix[bool]: ...
 ```
 
 > Return element-wise `a != b`
-
-_New in v0.2.0._
 
 ```python
 def reshape(self: Self, nrows: Optional[int] = None, ncols: Optional[int] = None) -> Self: ...
@@ -339,8 +258,6 @@ def reshape(self: Self, nrows: Optional[int] = None, ncols: Optional[int] = None
 >
 > Raises `ValueError` if the matrix's size cannot be matched by the given dimensions, or if any of the given dimensions are negative.
 
-_New in v0.2.0: Dimensions can now be inferred if omitted or set to `None`._
-
 ```python
 def slices(self: Self, *, by: Rule = Rule.ROW) -> Iterator[Self]: ...
 ```
@@ -348,51 +265,10 @@ def slices(self: Self, *, by: Rule = Rule.ROW) -> Iterator[Self]: ...
 > Return an iterator that yields shallow copies of each row or column
 
 ```python
-def flat_map(self: Matrix[T1], func: Callable[[T1], R]) -> Matrix[R]: ...
-def flat_map(self: Matrix[T1], func: Callable[[T1, T2], R], other1: Union[Matrix[T2], T2]) -> Matrix[R]: ...
-def flat_map(self: Matrix[T1], func: Callable[[T1, T2, T3], R], other1: Union[Matrix[T2], T2], other2: Union[Matrix[T3], T3]) -> Matrix[R]: ...
-def flat_map(self: Matrix[T1], func: Callable[..., R], *others: Union[Matrix[Tx], Tx]) -> Matrix[R]: ...
-```
-
-> Map `func` across the values in parallel with other sequences and/or objects to produce a new matrix
->
-> Raises `ValueError` if operand matrices differ in size.
-
-_Removed in v0.2.0: Use built-in `map()` with a matrix constructor._
-
-```python
-def map(self: Matrix[T1], func: Callable[[T1], Sequence[R]], *, by: Rule = Rule.ROW) -> Matrix[R]: ...
-def map(self: Matrix[T1], func: Callable[[T1, T2], Sequence[R]], other1: Union[Matrix[T2], T2], *, by: Rule = Rule.ROW) -> Matrix[R]: ...
-def map(self: Matrix[T1], func: Callable[[T1, T2, T3], Sequence[R]], other1: Union[Matrix[T2], T2], other2: Union[Matrix[T3], T3], *, by: Rule = Rule.ROW) -> Matrix[R]: ...
-def map(self: Matrix[T1], func: Callable[..., Sequence[R]], *others: Union[Matrix[Tx], Tx], by: Rule = Rule.ROW) -> Matrix[R]: ...
-```
-
-> Map `func` across the rows or columns in parallel with other matrices and/or objects to produce a new matrix
->
-> Raises `ValueError` if operand matrices differ by the given dimension, or if a mapping result has a length that is not equal to the inverse dimension of the operating matrix.
-
-_Removed in v0.2.0: Use built-in `map()` with a matrix constructor._
-
-```python
-def collapse(self: Matrix[T1], func: Callable[[Matrix[T1]], R], *, by: Rule = Rule.ROW) -> Matrix[R]: ...
-def collapse(self: Matrix[T1], func: Callable[[Matrix[T1], Union[Matrix[T2], T2]], R], other1: Union[Matrix[T2], T2], *, by: Rule = Rule.ROW) -> Matrix[R]: ...
-def collapse(self: Matrix[T1], func: Callable[[Matrix[T1], Union[Matrix[T2], T2], Union[Matrix[T3], T3]], R], other1: Union[Matrix[T2], T2], other2: Union[Matrix[T3], T3], *, by: Rule = Rule.ROW) -> Matrix[R]: ...
-def collapse(self: Matrix[T1], func: Callable[..., R], *others: Union[Matrix[Tx], Tx], by: Rule = Rule.ROW) -> Matrix[R]: ...
-```
-
-> Map `func` across the rows or columns in parallel with other matrices and/or objects to produce a vector of the results
->
-> Raises `ValueError` if operand matrices differ by the given dimension.
-
-_Removed in v0.2.0: Use built-in `map()` with a matrix constructor._
-
-```python
 def mask(self: Self, selector: MatrixLike[Any], null: T) -> Self: ...
 ```
 
 > Replace the elements who have a true parallel value in `selector` with `null`
-
-_Changed in v0.2.0: Operand type broadened to `MatrixLike`. Shapes must now be equivalent for binary element-wise operations to occur._
 
 ```python
 def replace(self: Self, old: T, new: T, *, times: Optional[int] = None) -> Self: ...
@@ -439,8 +315,6 @@ def stack(self: Self, other: MatrixLike[T], *, by: Rule = Rule.ROW) -> Self: ...
 > Stack a matrix along the rows or columns
 >
 > Raises `ValueError` if the inverse dimension differs between the operand matrices.
-
-_Changed in v0.2.0: Operand type narrowed to `MatrixLike`, as opposed to `Sequence`._
 
 ```python
 def pull(self: Self, key: SupportsIndex = -1, *, by: Rule = Rule.ROW) -> Self: ...
