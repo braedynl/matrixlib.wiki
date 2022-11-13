@@ -57,6 +57,8 @@ def __setitem__(self: Self, key: SupportsIndex, value: int) -> None: ...
 ```
 
 > Set the dimension corresponding to `key` with `value`
+>
+> This method should only be used by matrix implementations.
 
 ```python
 def __iter__(self: Self) -> Iterator[int]: ...
@@ -94,7 +96,7 @@ def nrows(self: Self) -> int: ...
 
 > The first dimension of the shape
 >
-> This property supports assignment.
+> This property's setter should be used by matrix implementations.
 
 ```python
 @property
@@ -103,16 +105,7 @@ def ncols(self: Self) -> int: ...
 
 > The second dimension of the shape
 >
-> This property supports assignment.
-
-```python
-@property
-def size(self: Self) -> int: ...
-```
-
-> The product of the shape's dimensions
-
-_Removed in v0.2.0: Use `shape.nrows * shape.ncols`._
+> This property's setter should be used by matrix implementations.
 
 ### Normals
 
@@ -127,14 +120,14 @@ def reverse(self: Self) -> Shape: ...
 ```
 
 > Reverse the shape's dimensions in place
+>
+> This method should only be used by matrix implementations.
 
 ```python
 def subshape(self: Self, *, by: Rule = Rule.ROW) -> Shape: ...
 ```
 
 > Return the shape of any sub-matrix in the given rule's form
-
-_New in v0.2.0._
 
 ```python
 def resolve_index(self: Self, key: SupportsIndex, *, by: Rule = Rule.ROW) -> int: ...
@@ -158,20 +151,14 @@ def sequence(self: Self, index: int, *, by: Rule = Rule.ROW) -> tuple[int, int, 
 >
 > The input `index` must be positive - negative indices may produce unexpected results. This requirement is not checked for.
 
-_New in v0.2.0._
-
 ```python
 def range(self: Self, index: int, *, by: Rule = Rule.ROW) -> range: ...
 ```
 
 > Return a range of indices that can be used to construct a sub-matrix of the rule's shape beginning at `index`
 
-_New in v0.2.0._
-
 ```python
 def slice(self: Self, index: int, *, by: Rule = Rule.ROW) -> slice: ...
 ```
 
 > Return a slice that can be used to construct a sub-matrix of the rule's shape beginning at `index`
-
-_New in v0.2.0._
