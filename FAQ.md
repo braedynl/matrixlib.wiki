@@ -11,7 +11,7 @@ The `Matrix` constructor will interpret its iterable as a row vector when `nrows
 ```python
 >>> a = Matrix([1, 2, 3])
 >>> print(a)
-|          1          2          3 |
+|        1        2        3 |
 (1 × 3)
 ```
 
@@ -28,9 +28,9 @@ There are a variety of ways to create a column vector. The method that I general
 ```python
 >>> b = Matrix([1, 2, 3]).transpose()
 >>> print(b)
-|          1 |
-|          2 |
-|          3 |
+|        1 |
+|        2 |
+|        3 |
 (3 × 1)
 ```
 
@@ -41,16 +41,16 @@ The constructor can also be used to make a column vector through dimension infer
 ```python
 >>> b = Matrix([1, 2, 3], ncols=1)  # nrows is inferred to be 3
 >>> print(b)
-|          1 |
-|          2 |
-|          3 |
+|        1 |
+|        2 |
+|        3 |
 (3 × 1)
 >>>
 >>> b = Matrix([1, 2, 3], nrows=3, ncols=1)  # Equivalent
 >>> print(b)
-|          1 |
-|          2 |
-|          3 |
+|        1 |
+|        2 |
+|        3 |
 (3 × 1)
 ```
 
@@ -61,7 +61,7 @@ The `Matrix.infer()` class method (or, the `matrix()` function in versions prior
 ```python
 >>> a = Matrix.infer([[1, 2, 3]])
 >>> print(a)
-|          1          2          3 |
+|        1        2        3 |
 (1 × 3)
 >>>
 >>> b = Matrix.infer([
@@ -70,9 +70,9 @@ The `Matrix.infer()` class method (or, the `matrix()` function in versions prior
 ...     [3],
 ... ])
 >>> print(b)
-|          1 |
-|          2 |
-|          3 |
+|        1 |
+|        2 |
+|        3 |
 (3 × 1)
 ```
 
