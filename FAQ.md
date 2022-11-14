@@ -1,3 +1,9 @@
+## Why?
+
+This project began as a library for myself and some friends while I was at university. I had been using NumPy for a lot of small side projects, but often found myself disliking how NumPy integrated with the rest of those projects, and with the rest of the Python language, in general. Thinking about data types, utilizing NumPy functions combined with the built-in ones, having to convert back and forth between these systems - it all didn't feel right.
+
+This library attempts to solve this issue by providing a set of vectorized collections that embrace the language's built-ins and standard library. Its code is written entirely in Python, meaning that anyone can read through the implementations without having to learn the CPython parallels - but, obviously, the runtime can take a significant hit.
+
 ## The documentation talks about vectors a lot, but where are the vectors?
 
 This library and its documentation thinks of vectors as simply being a special kind of matrix. A "row vector" is a matrix of shape $1 \times N$ , and a "column vector" is a matrix of shape $M \times 1$ .
